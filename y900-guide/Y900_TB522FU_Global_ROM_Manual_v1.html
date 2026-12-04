@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Lenovo Legion Y900 13 (TB522FU) 중국 내수롬을 공식 글로벌롬(ROW)으로 바꾸는 처음부터 끝까지 따라하기 매뉴얼."><title>Y900 13 (TB522FU) 글로벌롬 펌업 A to Z 매뉴얼 v1</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5f8;color:#172235;font:16px/1.85 "Segoe UI","Malgun Gothic",sans-serif}header{background:#14273d;color:#fff;padding:56px max(24px,calc((100vw - 1000px)/2)) 44px}header p{color:#d5e2ef;max-width:820px}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#72d6d0}h1{font-size:clamp(29px,5vw,46px);line-height:1.3;margin:16px 0}h2{font-size:26px;line-height:1.4;margin:6px 0 20px}h3{font-size:19px;margin:28px 0 10px}.badge{display:inline-block;border:1px solid #71859a;border-radius:30px;padding:4px 12px;margin:5px 5px 0 0;font-size:13px}main{max-width:1048px;margin:24px auto;padding:0 24px}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}nav a{background:#fff;border:1px solid #e0e6ec;border-radius:8px;padding:6px 11px;text-decoration:none;font-size:14px}section{background:#fff;border:1px solid #dfe5ec;border-radius:16px;padding:34px;margin-bottom:22px;scroll-margin-top:20px}.step{color:#097c76;font-size:12px;letter-spacing:2px;font-weight:800}.part{background:#14273d;color:#fff;border-radius:12px;padding:18px 26px;margin:34px 0 18px}.part b{color:#72d6d0;letter-spacing:2px;font-size:13px;display:block}.part span{font-size:22px;font-weight:700}a{color:#066cbd;text-underline-offset:3px;overflow-wrap:anywhere}p,li,td{overflow-wrap:anywhere}li{padding:4px 0}ol,ul{padding-left:25px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:12px 13px;border-bottom:1px solid #e0e6ec;text-align:left;vertical-align:top}th{background:#edf3f7}td:first-child{width:26%;font-weight:600}code{font-family:Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}td code,p code,li code{background:#eef2f6;padding:2px 4px;border-radius:4px}.warn,.note,.success,.stop{padding:16px 22px;border-left:4px solid;border-radius:9px;margin:20px 0}.warn{background:#fff5e6;border-color:#cf8a22}.note{background:#ecf5fc;border-color:#167db2}.success{background:#e9f7f0;border-color:#20865f}.stop{background:#fdecec;border-color:#c63b3b}.warn p,.note p,.success p,.stop p{margin:6px 0}.codebox{position:relative;margin:16px 0;background:#132236;color:#e6f1ff;border-radius:10px;overflow:hidden}pre{padding:50px 20px 20px;margin:0;overflow:auto;font:13px/1.6 Consolas,monospace;white-space:pre}.copy{position:absolute;right:12px;top:10px;background:#294259;color:#fff;border:1px solid #536a7e;border-radius:6px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}.kind{position:absolute;left:16px;top:12px;color:#b7d3e8;font-size:12px}.checks{background:#f2f7f9;padding:14px 16px;border-radius:8px}.checks label{display:block;padding:6px;cursor:pointer}.checks input{width:17px;height:17px;margin-right:9px;accent-color:#137c75;vertical-align:-3px}.muted,small{color:#5e6e7e}.print{background:#fff;color:#17314a;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-top:18px;font:inherit}.flow{font-weight:700;color:#174a66;line-height:2.1}.rel{display:inline-block;border-radius:5px;padding:0 7px;font-size:13px;font-weight:700;white-space:nowrap}.hi{background:#dff3e8;color:#16683f}.mid{background:#fff0d6;color:#8a5a00}.lo{background:#fde2e2;color:#9a2a2a}.time{float:right;font-size:13px;color:#5e6e7e;font-weight:600}footer{text-align:center;color:#617084;padding:24px;font-size:13px}nav a:focus-visible,button:focus-visible{outline:3px solid #dd9b19;outline-offset:2px}
+@media(max-width:650px){main{padding:0 12px}section{padding:24px 18px}header{padding:36px 22px}h2{font-size:22px}td,th{padding:9px;font-size:14px}td:first-child{width:32%}.time{float:none;display:block}}
+@media print{body{background:#fff;font-size:11px}header{background:#fff;color:#111;padding:18px 0}header p{color:#333}.eyebrow{color:#176b68}main{max-width:none;padding:0;margin:0}section{border:0;border-top:1px solid #aaa;border-radius:0;padding:16px 0;margin:0}nav,.print,.copy,.kind{display:none}.part{background:#fff;color:#111;border:1px solid #999}.part b{color:#176b68}pre{white-space:pre-wrap;padding:10px;color:#000;font-size:9px}.codebox{background:#f1f1f1}.badge{color:#333;border-color:#aaa}h2,h3{break-after:avoid}tr,.warn,.stop,.note{break-inside:avoid}}</style></head>
+<body>
+<header>
+<div class="eyebrow">LENOVO LEGION Y900 13 · TB522FU · CN → ROW</div>
+<h1>Y900 13 글로벌롬 펌업<br>처음부터 끝까지 따라하기</h1>
+<p>중국 내수용 Y900 13(TB522FU)에 Lenovo가 만든 <b>공식 글로벌롬(ROW)</b>을 설치하는 방법이에요. 커스텀롬이나 루팅이 아니에요. 처음 해 보는 사람도 순서대로만 하면 되도록 썼어요.</p>
+<span class="badge">Windows 10/11 64비트 PC</span><span class="badge">데이터 전부 삭제됨</span><span class="badge">부트로더 언락 안 함</span><span class="badge">비공식 방법</span><span class="badge">v1 · 2026-12-03</span><br>
+<button class="print" type="button" onclick="window.print()">인쇄 / PDF로 저장</button>
+</header>
+<main>
+<nav aria-label="목차"><a href="#s0">0 먼저 읽기</a><a href="#s1">1 전체 지도</a><a href="#s2">2 받을 파일 목록</a><a href="#a1">A PC 준비</a><a href="#b1">B 태블릿 도착</a><a href="#c1">C 설치</a><a href="#d1">D 끝난 뒤</a><a href="#e1">E 문제 해결</a><a href="#f1">F 용어</a><a href="#g1">G 출처·신뢰도</a></nav>
+
+<section id="s0"><div class="step">00 · 먼저 읽기</div><h2>이 매뉴얼로 하는 일과 위험</h2>
+<p>Y900 13 중국판에는 구글 플레이 스토어가 없고 중국어 위주예요. 이 작업은 태블릿에 들어 있는 <b>지역(리전) 표시를 PRC(중국)에서 ROW(글로벌)로 바꾸고</b>, 그다음 Lenovo 공식 글로벌롬을 설치해요. 이 두 가지를 <b>lapiSwitch</b>라는 무료 PC 프로그램이 한 번에 해 줘요.</p>
+<div class="stop"><b>꼭 알고 시작하세요</b>
+<p>① 태블릿 안의 사진·앱·계정이 <b>전부 지워져요.</b></p>
+<p>② 잘못되면 태블릿이 안 켜질 수 있어요(일명 "벽돌"). 실제로 작업 도중 멈춰서 로고만 반복된 사례가 있어요(<a href="#e1">E 문제 해결</a>). Lenovo 보증이나 수리를 못 받을 수도 있어요.</p>
+<p>③ lapiSwitch에서 Y900 13(TB522FU) 쓰기 기능은 <b>공식으로 꺼져 있어요.</b> 개발자가 "실기기에서 테스트는 성공했지만 공식으로 켜지는 않겠다, 개인 용도면 설정을 바꿔서 직접 빌드하라"고 답했어요. 그래서 이 매뉴얼은 프로그램을 <b>직접 빌드(만들기)</b>하는 단계를 포함해요.</p>
+<p>④ 이 방법이 성공했다는 공개 기록은 아직 몇 건뿐이에요. 남의 성공이 내 기기의 성공을 보장하지 않아요.</p></div>
+<div class="note"><b>미성년자라면</b> 기기 주인(보호자)의 허락을 받고, 처음엔 옆에서 같이 봐 달라고 하세요. 진행 중 실수 한 번이 제일 위험해요.</div>
+<h3>이 버전(v1)에서 확인한 것과 못 한 것</h3>
+<div class="tablewrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
+<tr><td>직접 확인함</td><td>lapiSwitch 최신 소스(v0.1.0-pre.2, 커밋 <code>aef3b81</code>)의 설정 파일, 작업 단계, 버전 제한, 화면 문구, 펌웨어 서명 검사. 개발자 답변(GitHub 이슈 #1), 성공 보고(이슈 #2).</td></tr>
+<tr><td>확인 못 함</td><td>이 매뉴얼의 PowerShell 블록을 실제 Windows에서 실행하는 것, Y900 실기기 작업. 글로벌롬 파일의 원본 해시. 아래 <a href="#g1">G절</a>에 신뢰도를 따로 적었어요.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s1"><div class="step">01 · 전체 지도</div><h2>한눈에 보는 순서</h2>
+<p class="flow">A. PC 준비 (태블릿 없이 미리 가능) → B. 태블릿 도착 후 확인·백업 → C. lapiSwitch로 설치 → D. 끝난 뒤 확인 → (문제 생기면 E)</p>
+<div class="tablewrap"><table><thead><tr><th>단계</th><th>하는 일</th><th>걸리는 시간(대략)</th></tr></thead><tbody>
+<tr><td>A1~A4</td><td>7-Zip, 빌드 도구, Rust 설치</td><td>30분~1시간 (다운로드 속도에 따라)</td></tr>
+<tr><td>A5</td><td>lapiSwitch 소스 받고 한 줄 고쳐서 빌드</td><td>10~30분</td></tr>
+<tr><td>A6</td><td>USB 드라이버 확인</td><td>10분</td></tr>
+<tr><td>A7</td><td>글로벌롬 다운로드·압축 풀기·검사</td><td>다운로드 수십 분~몇 시간</td></tr>
+<tr><td>B1~B3</td><td>업데이트 막기, 버전 확인, 백업, USB 디버깅</td><td>30분~</td></tr>
+<tr><td>C1~C3</td><td>설치 실행과 대기</td><td>30분~1시간 (기기마다 다름)</td></tr>
+</tbody></table></div>
+<div class="success"><b>태블릿이 아직 배송 중이면</b> A단계(PC 준비)를 전부 미리 끝내 두세요. 태블릿이 오면 B → C만 하면 돼요.</div>
+</section>
+
+<section id="s2"><div class="step">02 · 받을 파일 목록</div><h2>필요한 파일과 받는 곳</h2>
+<p>신뢰도 표시: <span class="rel hi">공식</span> 만든 회사가 직접 배포, <span class="rel mid">커뮤니티</span> 공개 프로젝트·사용자 기록, <span class="rel lo">제3자</span> 출처를 보증할 수 없는 배포처.</p>
+<div class="tablewrap"><table><thead><tr><th>파일</th><th>받는 곳 / 구하는 방법</th><th>신뢰도</th></tr></thead><tbody>
+<tr><td>7-Zip (압축 프로그램)</td><td><a href="https://www.7-zip.org/download.html">7-zip.org 다운로드 페이지</a> → "64-bit Windows x64" 의 .exe</td><td><span class="rel hi">공식</span></td></tr>
+<tr><td>Visual Studio Build Tools 2022</td><td><a href="https://aka.ms/vs/17/release/vs_BuildTools.exe">vs_BuildTools.exe 바로 받기</a> (Microsoft 주소) · 안내 페이지: <a href="https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation?view=msvc-170">Microsoft C++ 설치 안내</a></td><td><span class="rel hi">공식</span></td></tr>
+<tr><td>Rust (rustup)</td><td><a href="https://win.rustup.rs/x86_64">rustup-init.exe 바로 받기</a> · 안내 페이지: <a href="https://rustup.rs/">rustup.rs</a></td><td><span class="rel hi">공식</span></td></tr>
+<tr><td>lapiSwitch 소스 ZIP</td><td><a href="https://codeload.github.com/corrupt3904/lapiSwitch/zip/aef3b811c78eea09e6791eef8d040b4def2872f3">고정 커밋 aef3b81 소스 ZIP 받기</a> · 프로젝트: <a href="https://github.com/corrupt3904/lapiSwitch">github.com/corrupt3904/lapiSwitch</a></td><td><span class="rel mid">커뮤니티</span> 오픈소스(GPL-3.0)</td></tr>
+<tr><td>Qualcomm USB 드라이버</td><td>보통 lapiSwitch가 자동으로 받아 설치해요. 수동: <a href="https://github.com/qualcomm/qcom-usb-kernel-drivers/releases">qcom-usb-kernel-drivers 릴리즈</a> (Qualcomm 공식 GitHub)</td><td><span class="rel hi">공식</span></td></tr>
+<tr><td>Google USB 드라이버 (예비용)</td><td><a href="https://developer.android.com/studio/run/win-usb">developer.android.com 안내 페이지</a>에서 ZIP 받기. 문제가 생겼을 때만 써요(E절).</td><td><span class="rel hi">공식</span></td></tr>
+<tr><td>TWRP (작업용 임시 복구 화면)</td><td><b>직접 받을 필요 없어요.</b> lapiSwitch가 작업 중에 <a href="https://github.com/lanweikayu/android_device_lenovo_TB522FU/releases/tag/TWRP-3.7.1_16">TB522FU용 TWRP 3.7.1_16</a>을 직접 받고 SHA-256으로 검사해요. PC가 인터넷에 연결돼 있어야 해요.</td><td><span class="rel mid">커뮤니티</span></td></tr>
+<tr><td>글로벌롬(ROW) 펌웨어 (약 10GB)</td><td>구하는 방법은 <a href="#a7">A7</a>에 따로 정리했어요. <b>Lenovo가 이 펌웨어를 일반인용으로 공개 배포하는 곳은 아직 확인 못 했어요.</b></td><td><span class="rel lo">제3자</span> (앱이 서명을 검사함)</td></tr>
+</tbody></table></div>
+<div class="warn"><b>lapiSwitch 공식 배포판(Releases의 exe)은 쓰면 안 돼요.</b> 배포판에서는 Y900 13이 "덤프만 지원"이라 글로벌롬 설치 메뉴가 막혀 있어요. 꼭 A5에서 직접 빌드한 exe를 써야 해요.</div>
+</section>
+
+<div class="part" id="a1"><b>PART A</b><span>PC 준비 · 태블릿 없이 미리 해 둘 수 있어요</span></div>
+
+<section id="a1s"><div class="step">A1 · PC 조건</div><h2>PC가 준비됐는지 확인</h2>
+<ol>
+<li><b>Windows 10 또는 11, 64비트</b>여야 해요. 확인: 시작 버튼 우클릭 → <b>시스템</b> → "시스템 종류"에 <b>64비트 운영 체제, x64 기반 프로세서</b>라고 나와야 해요. (ARM 노트북은 안 돼요.)</li>
+<li>C드라이브 여유 공간이 <b>60GB 이상</b> 있어야 해요. 롬 압축파일 약 10GB + 압축 푼 롬 약 18GB + 빌드 도구·Rust·빌드 결과 수 GB + 태블릿 원본 백업이 들어가요.</li>
+<li>설치할 때 관리자 권한이 필요해요. "이 앱이 디바이스를 변경하도록 허용하시겠어요?"가 나오면 <b>예</b>를 눌러요.</li>
+<li>노트북이면 충전기를 꽂고, <b>설정 → 시스템 → 전원</b>에서 절전(화면 끄기/절전 모드)을 "안 함"으로 바꿔요. 작업 중에 PC가 잠들면 위험해요.</li>
+<li><b>데이터 전송이 되는 USB-C 케이블</b>을 준비해요. 충전 전용 케이블은 안 돼요. 태블릿 상자에 든 케이블이나 평소 폰과 PC 파일 전송이 되던 케이블이 좋아요. USB 허브 말고 <b>PC 본체에 직접</b> 꽂아요(데스크톱은 뒷면 포트 추천).</li>
+</ol>
+<div class="checks"><label><input type="checkbox">64비트 Windows 10/11이다</label><label><input type="checkbox">C드라이브 여유 공간 60GB 이상</label><label><input type="checkbox">절전 끄기 완료</label><label><input type="checkbox">데이터 전송 되는 USB-C 케이블 준비</label></div>
+</section>
+
+<section id="a2"><div class="step">A2 · 7-Zip</div><h2>압축 프로그램 설치</h2>
+<ol><li><a href="https://www.7-zip.org/download.html">7-Zip 다운로드 페이지</a>에서 <b>64-bit Windows x64</b> 줄의 Download를 눌러요.</li><li>받은 파일을 실행하고 <b>Install</b>을 눌러요. 끝나면 Close.</li></ol>
+<p class="muted">글로벌롬이 10GB가 넘는 RAR/ZIP이라서, Windows 기본 압축 풀기보다 7-Zip이 안전해요.</p>
+</section>
+
+<section id="a3"><div class="step">A3 · 빌드 도구</div><h2>Visual Studio Build Tools 2022 설치</h2>
+<p>lapiSwitch를 직접 만들려면(빌드) Microsoft의 C++ 도구가 필요해요. 게임용 Visual Studio 전체가 아니라 "Build Tools"만 설치해요.</p>
+<ol>
+<li><a href="https://aka.ms/vs/17/release/vs_BuildTools.exe">vs_BuildTools.exe</a>를 받아서 실행해요.</li>
+<li>설치 창이 열리면 <b>워크로드</b> 탭에서 <b>"C++를 사용한 데스크톱 개발"</b>(영어: Desktop development with C++)에 체크해요.</li>
+<li>오른쪽 "설치 세부 정보"에 <b>MSVC … x64/x86 빌드 도구</b>와 <b>Windows 11 SDK</b>(또는 Windows 10 SDK)가 체크돼 있는지 봐요. 기본으로 체크돼 있으면 그대로 둬요.</li>
+<li>오른쪽 아래 <b>설치</b>를 눌러요. 몇 GB를 받으니 시간이 좀 걸려요.</li>
+<li>끝나면 창을 닫아요. 재부팅하라고 하면 재부팅해요.</li>
+</ol>
+</section>
+
+<section id="a4"><div class="step">A4 · Rust</div><h2>Rust 설치</h2>
+<ol>
+<li><a href="https://win.rustup.rs/x86_64">rustup-init.exe</a>를 받아서 실행해요. 검은 창이 열려요.</li>
+<li>메뉴가 나오면 키보드로 <b>1</b>을 누르고 Enter (기본 설치).</li>
+<li>"Rust is installed now. Great!" 같은 문구가 나오면 Enter를 눌러 창을 닫아요.</li>
+<li><b>이미 열려 있던 PowerShell 창은 전부 닫아요.</b> 새로 열어야 Rust를 찾을 수 있어요.</li>
+</ol>
+<div class="note">lapiSwitch는 Rust <b>1.95.0</b> 버전을 써요. 이 버전은 A5에서 빌드할 때 자동으로 추가 다운로드돼요. 따로 할 일은 없어요.</div>
+</section>
+
+<section id="a5"><div class="step">A5 · lapiSwitch 만들기</div><h2>소스를 받아 한 줄 고치고 빌드</h2>
+<p>여기가 이 매뉴얼에서 제일 "개발자" 같은 단계인데, 복사-붙여넣기 한 번이면 돼요. 아래 코드가 해 주는 일은 이래요.</p>
+<ol>
+<li>내려받은 ZIP이 정확히 그 버전인지 검사해요(설정 파일 지문=SHA-256 비교).</li>
+<li><code>C:\Y900\lapi</code> 폴더에 풀어요. 예전 폴더가 있으면 지우지 않고 <code>lapi_old_날짜</code>로 이름만 바꿔 둬요.</li>
+<li><code>devices\TB522FU\device.toml</code>의 <code>deviceinfo_write = false</code> 한 줄을 <code>true</code>로 바꾸고, 바뀐 결과도 지문으로 다시 확인해요.</li>
+<li>빌드해서 <code>lapiSwitch.exe</code>를 만들고 폴더를 열어 줘요.</li>
+</ol>
+<h3>따라하기</h3>
+<ol>
+<li><a href="https://codeload.github.com/corrupt3904/lapiSwitch/zip/aef3b811c78eea09e6791eef8d040b4def2872f3">소스 ZIP</a>을 받아요. 압축은 풀지 말고, 이름도 바꾸지 마세요. (보통 "다운로드" 폴더에 저장돼요.)</li>
+<li>시작 메뉴에서 <b>PowerShell</b>을 검색해 <b>Windows PowerShell</b>을 열어요. 관리자 권한은 필요 없어요.</li>
+<li>아래 상자의 <b>복사</b> 버튼 → PowerShell 창에 <b>마우스 오른쪽 클릭</b>(또는 Ctrl+V) → <b>Enter</b>.</li>
+<li>파일 선택 창이 뜨면 방금 받은 <b>소스 ZIP</b>을 골라요.</li>
+<li>글자가 계속 올라가며 빌드가 진행돼요(처음엔 10~30분). 창을 닫지 말고 기다려요.</li>
+</ol>
+<div class="codebox"><span class="kind">PowerShell에 붙여넣기</span><button class="copy" type="button">복사</button><pre><code>&amp; {
+    $ErrorActionPreference = 'Stop'
+    $commit   = 'aef3b811c78eea09e6791eef8d040b4def2872f3'
+    $rootName = "lapiSwitch-$commit"
+    $origHash = '79DDC6369820B8E9B82B9D218633A0E2EE2FEF44BEE84B4FF75C97D476849C4A'
+    $newHash  = '41C9AF08FBC714835A93357457FA1487679A6A15AED9F8C60482F29B9091A0BC'
+    try {
+        $cargo = (Get-Command cargo.exe -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+        if (!$cargo) { $cargo = Join-Path $env:USERPROFILE '.cargo\bin\cargo.exe' }
+        if (!(Test-Path -LiteralPath $cargo -PathType Leaf)) {
+            throw 'Rust(cargo)를 찾지 못했습니다. A4를 끝내고 PowerShell을 새로 열어 다시 실행하세요.'
+        }
+        Add-Type -AssemblyName System.Windows.Forms
+        $dialog = New-Object System.Windows.Forms.OpenFileDialog
+        $dialog.Title  = 'A5 | 내려받은 lapiSwitch 소스 ZIP 선택'
+        $dialog.Filter = 'ZIP 파일 (*.zip)|*.zip'
+        $picked = $dialog.ShowDialog()
+        $zip = $dialog.FileName
+        $dialog.Dispose()
+        if ($picked -ne [Windows.Forms.DialogResult]::OK) { Write-Host '파일 선택을 취소했습니다.'; return }
+
+        New-Item -ItemType Directory -Path 'C:\Y900' -Force | Out-Null
+        $work = 'C:\Y900\lapi'
+        $tmp  = 'C:\Y900\_unzip'
+        if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Recurse -Force }
+        New-Item -ItemType Directory -Path $tmp -Force | Out-Null
+        Write-Host '압축을 푸는 중...'
+        Expand-Archive -LiteralPath $zip -DestinationPath $tmp
+        $src = Join-Path $tmp $rootName
+        if (!(Test-Path -LiteralPath $src -PathType Container)) {
+            throw 'A5 링크의 고정 커밋 ZIP이 아닙니다. 링크에서 다시 받아 주세요.'
+        }
+        $toml = Join-Path $src 'devices\TB522FU\device.toml'
+        if ((Get-FileHash -LiteralPath $toml -Algorithm SHA256).Hash -ne $origHash) {
+            throw '원본 설정 파일이 예상과 다릅니다. ZIP을 다시 받아 주세요.'
+        }
+        $text   = [IO.File]::ReadAllText($toml)
+        $before = 'deviceinfo_write = false'
+        if ([regex]::Matches($text, [regex]::Escape($before)).Count -ne 1) {
+            throw '바꿀 줄을 정확히 1개 찾지 못했습니다.'
+        }
+        $text = $text.Replace($before, 'deviceinfo_write = true')
+        [IO.File]::WriteAllText($toml, $text, (New-Object System.Text.UTF8Encoding($false)))
+        if ((Get-FileHash -LiteralPath $toml -Algorithm SHA256).Hash -ne $newHash) {
+            throw '수정 결과가 예상과 다릅니다.'
+        }
+        Write-Host '설정 1줄 수정 확인: deviceinfo_write = true' -ForegroundColor Green
+
+        if (Test-Path -LiteralPath $work) {
+            $oldName = 'lapi_old_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
+            Rename-Item -LiteralPath $work -NewName $oldName
+            Write-Host "예전 폴더는 C:\Y900\$oldName 으로 보관했습니다."
+        }
+        Move-Item -LiteralPath $src -Destination $work
+        Remove-Item -LiteralPath $tmp -Recurse -Force
+
+        Push-Location -LiteralPath $work
+        try {
+            &amp; $cargo build --release --locked -p lapiswitch-gui
+            if ($LASTEXITCODE -ne 0) { throw '빌드 실패: 위쪽에서 처음 나온 error 줄을 확인하세요.' }
+        } finally { Pop-Location }
+        $exe = Join-Path $work 'target\release\lapiSwitch.exe'
+        if (!(Test-Path -LiteralPath $exe -PathType Leaf)) { throw '실행 파일이 만들어지지 않았습니다.' }
+        Write-Host "BUILD COMPLETE: $exe" -ForegroundColor Green
+        Invoke-Item -LiteralPath (Split-Path -LiteralPath $exe)
+    } catch {
+        Write-Host ('STOP: ' + $_.Exception.Message) -ForegroundColor Red
+    }
+}</code></pre></div>
+<div class="success"><b>성공하면</b> 초록색 <code>BUILD COMPLETE: C:\Y900\lapi\target\release\lapiSwitch.exe</code>가 나오고 탐색기가 열려요. 그 안의 <b>lapiSwitch</b>(유형: 응용 프로그램)가 우리가 쓸 프로그램이에요. 바탕화면에 바로가기를 만들어 두면 편해요.</div>
+<div class="tablewrap"><table><thead><tr><th>빨간 STOP 문구</th><th>이렇게 하세요</th></tr></thead><tbody>
+<tr><td>Rust(cargo)를 찾지 못했습니다</td><td>A4를 다시 하고, PowerShell을 <b>새로</b> 열어서 다시 붙여넣어요.</td></tr>
+<tr><td>고정 커밋 ZIP이 아닙니다 / 원본 설정 파일이 다릅니다</td><td>위 링크로 ZIP을 다시 받아요. GitHub 첫 화면의 초록 "Code → Download ZIP"(최신 main)은 다른 파일이에요.</td></tr>
+<tr><td>빌드 실패 (link.exe, Windows SDK 관련)</td><td>A3 설치 프로그램을 다시 열어 "C++를 사용한 데스크톱 개발"과 SDK가 체크됐는지 확인 → <b>수정</b> → 다시 실행.</td></tr>
+<tr><td>빌드 실패 (네트워크, crates.io 관련)</td><td>인터넷 연결을 확인하고 그대로 다시 실행해요. 빌드할 때 필요한 부품을 인터넷에서 받아요.</td></tr>
+</tbody></table></div>
+<p class="muted">직접 고친 exe를 다른 사람에게 나눠 줄 때는 lapiSwitch의 GPL-3.0 라이선스에 따라 소스와 라이선스도 함께 줘야 해요. 가능하면 각자 빌드하게 하세요.</p>
+</section>
+
+<section id="a6"><div class="step">A6 · 드라이버</div><h2>USB 드라이버 준비</h2>
+<ol>
+<li>방금 만든 <b>lapiSwitch</b>를 실행해요. Windows가 "PC 보호" 파란 창을 띄우면 <b>추가 정보 → 실행</b>을 눌러요(직접 만든 프로그램이라 서명이 없어서 그래요).</li>
+<li>화면이 한국어가 아니면 왼쪽 아래 <b>설정</b>에서 언어를 바꿔요.</li>
+<li>왼쪽 메뉴 맨 위 <b>기기</b> 카드를 눌러요. 드라이버가 없다고 나오면 앱의 안내대로 <b>다운로드 및 설치</b>를 누르고 관리자 권한 창에서 <b>예</b>를 눌러요. Qualcomm 공식 GitHub에서 서명된 설치 파일을 받아 실행해요.</li>
+<li>설치가 끝나면 <b>PC를 재부팅</b>해요(앱도 권장해요).</li>
+</ol>
+<div class="note"><b>자동 설치가 실패하면 (수동 설치)</b>
+<p>① <a href="https://github.com/qualcomm/qcom-usb-kernel-drivers/releases">Qualcomm 커널 드라이버 릴리즈 페이지</a>에서 <b>Latest</b> 표시가 붙은 Windows 릴리즈(<code>release-win-…</code>)를 열고, Assets에서 x64용 설치 파일(.exe)을 받아 실행해요.</p>
+<p>② 그래도 안 되면, 같은 Assets의 <b>압축 파일(.zip)</b>을 받아 풀고, 장치 관리자에서 느낌표 뜬 장치 → 드라이버 업데이트 → "내 컴퓨터에서 드라이버 찾아보기" → 푼 폴더를 지정해요. (디시 사용자가 "x64 설치파일 말고 다른 파일을 받아 inf를 직접 설치해서 해결"했다고 남긴 방법이에요. 1명 기록이에요.)</p></div>
+</section>
+
+<section id="a7"><div class="step">A7 · 글로벌롬</div><h2>글로벌롬(ROW) 구하기와 압축 풀기</h2>
+<h3>어떤 버전을 받나요?</h3>
+<p>파일 이름이 <code>TB522FU_ROW_OPEN_USER_…</code>로 시작해야 해요. <b>ROW</b>가 글로벌, <b>CN</b>이 중국판이에요. 지금까지 확인한 ROW 빌드는 이래요.</p>
+<div class="tablewrap"><table><thead><tr><th>빌드 이름</th><th>기록</th></tr></thead><tbody>
+<tr><td><code>TB522FU_ROW_OPEN_USER_Q32800.1_A17_ZUI_18.5.11.047_ST_260828</code></td><td>한국 사용자 성공 기록(2026-11-08)에서 쓴 버전. <b>처음이면 이걸 추천해요.</b></td></tr>
+<tr><td><code>TB522FU_ROW_OPEN_USER_Q32800.1_A17_ZUI_18.5.11.104_ST_261020</code></td><td>더 최신. 파일 이름만 확인했고(LTBox 이슈 #120), 이걸로 lapiSwitch 전환한 기록은 아직 못 찾았어요.</td></tr>
+</tbody></table></div>
+<h3>어디서 구하나요?</h3>
+<div class="tablewrap"><table><thead><tr><th>방법</th><th>설명</th></tr></thead><tbody>
+<tr><td>① HalabTech <span class="rel lo">제3자</span></td><td><a href="https://support.halabtech.com/index.php?a=downloads&amp;b=file&amp;id=1141032">18.5.11.047 / 260828 배포 페이지</a> · ZIP 10.47GB로 표시. Download를 누르면 로그인 화면으로 넘어가요(가입 필요, 유료 여부 미확인).</td></tr>
+<tr><td>② XDA 포럼 <span class="rel lo">제3자</span></td><td><a href="https://xdaforums.com/t/tb522fu-lenovo-legion-y900-13-2026-bootloader-unlock-root-guide.4799717/">TB522FU 부트로더/루팅 가이드 글</a>에 글로벌롬 구글 드라이브 링크가 있다고 알려져 있어요. 어떤 빌드인지는 확인 못 했어요. <b>롬 파일만</b> 받고, 그 글의 언락·루팅 절차는 따라 하지 마세요.</td></tr>
+<tr><td>③ 국내 커뮤니티 <span class="rel mid">커뮤니티</span></td><td>네이버 카페, 디시 태블릿PC 갤러리에서 "Y900 글로벌롬"으로 검색하면 공유 링크가 올라와요. 받은 파일 이름이 위 표와 <b>글자 하나까지</b> 같은지 확인해요.</td></tr>
+<tr><td>④ Lenovo Software Fix <span class="rel hi">공식</span></td><td>Lenovo 공식 PC 프로그램(예전 이름 Rescue and Smart Assistant)이에요. <a href="https://support.lenovo.com/kr/ko/downloads/ds101291-rescue-and-smart-assistant-lmsa">다운로드 페이지</a>. 다만 중국판 기기를 연결했을 때 ROW 롬을 주는지는 <b>확인 못 했어요.</b> 대개 그 기기 지역(CN) 롬만 줄 가능성이 높아요. 이 프로그램의 <b>Rescue(복구) 버튼은 누르지 마세요</b> — 태블릿에 바로 설치를 시작해요.</td></tr>
+</tbody></table></div>
+<div class="note"><b>가짜·변조 롬이 걱정된다면</b>
+<p>lapiSwitch는 설치 전에 펌웨어를 스스로 검사해요. 모델이 TB522FU가 아니거나, <code>vbmeta_system.img</code>가 Lenovo 서명키로 서명되지 않았거나, 리전 표시가 서로 안 맞으면 <b>시작 자체를 거부</b>해요(소스 코드로 확인). 그래도 모든 파일의 진위를 증명하는 건 아니니, 가능하면 성공 사례와 같은 이름·같은 크기의 파일을 쓰세요.</p></div>
+<h3>압축 풀기</h3>
+<ol>
+<li><code>C:\Y900\rom</code> 폴더를 만들고 받은 롬 압축파일을 거기에 둬요.</li>
+<li>압축파일을 오른쪽 클릭 → <b>7-Zip → 압축파일 테스트</b>. "오류 없음"이 나와야 해요. 오류가 나면 다시 받아요.</li>
+<li>오른쪽 클릭 → <b>7-Zip → 여기에 압축 풀기</b> (또는 "폴더명으로 압축 풀기").</li>
+<li>풀린 폴더를 열어 <b>image</b> 폴더를 찾아요. 예: <code>C:\Y900\rom\TB522FU_ROW_OPEN_USER_…_260828\image</code>. 안에 <code>boot.img</code>, <code>vendor_boot.img</code>, <code>super_1.img</code> 같은 파일이 잔뜩 있으면 맞아요.</li>
+</ol>
+<h3>파일 검사 (선택이지만 추천)</h3>
+<p>아래를 PowerShell에 붙여넣고, 창에서 <b>image 폴더</b>(또는 그 바로 위 폴더)를 고르세요.</p>
+<div class="codebox"><span class="kind">PowerShell에 붙여넣기</span><button class="copy" type="button">복사</button><pre><code>&amp; {
+    $ErrorActionPreference = 'Stop'
+    try {
+        Add-Type -AssemblyName System.Windows.Forms
+        $d = New-Object System.Windows.Forms.FolderBrowserDialog
+        $d.Description = '압축 푼 글로벌롬의 image 폴더를 선택하세요.'
+        $d.ShowNewFolderButton = $false
+        $picked = $d.ShowDialog()
+        $dir = $d.SelectedPath
+        $d.Dispose()
+        if ($picked -ne [Windows.Forms.DialogResult]::OK) { Write-Host '취소했습니다.'; return }
+        if (Test-Path -LiteralPath (Join-Path $dir 'image') -PathType Container) { $dir = Join-Path $dir 'image' }
+        $files = @(Get-ChildItem -LiteralPath $dir -File)
+        $miss = @()
+        foreach ($n in 'vbmeta_system.img','vendor_boot.img','boot.img','vbmeta.img','xbl_s_devprg_ns.melf') {
+            $f = $files | Where-Object { $_.Name -eq $n }
+            if ($null -eq $f -or $f.Length -eq 0) { $miss += $n }
+        }
+        $raw   = @($files | Where-Object { $_.Name -match '^rawprogram.*\.(x|xml)$' })
+        $super = @($files | Where-Object { $_.Name -match '^super.*\.img$' })
+        $zst   = @($files | Where-Object { $_.Name -like '*.zst' })
+        if ($raw.Count -eq 0)   { $miss += 'rawprogram*.x / .xml' }
+        if ($super.Count -eq 0) { $miss += 'super*.img' }
+        if ($zst.Count -gt 0)   { throw ('아직 압축된 .zst 파일이 있습니다: ' + $zst[0].Name) }
+        if ($miss.Count -gt 0)  { throw ('없거나 0바이트인 파일: ' + ($miss -join ', ')) }
+        $gb = [math]::Round((($files | Measure-Object -Property Length -Sum).Sum / 1GB), 1)
+        Write-Host "기본 파일 확인 완료: $dir ($gb GB, super 조각 $($super.Count)개)" -ForegroundColor Green
+        if ($dir -notmatch 'ROW') { Write-Host '주의: 폴더 이름에 ROW가 없습니다. 글로벌롬이 맞는지 확인하세요.' -ForegroundColor Yellow }
+        Write-Host '파일이 있는지만 본 검사입니다. 진짜 공식 롬인지는 lapiSwitch가 서명으로 다시 검사합니다.'
+    } catch {
+        Write-Host ('STOP: ' + $_.Exception.Message) -ForegroundColor Red
+    }
+}</code></pre></div>
+<p class="muted">성공 사례의 image 폴더는 약 18GB, super 조각은 8개(<code>super_1.img</code>~<code>super_8.img</code>)였어요. 다른 빌드는 다를 수 있어요.</p>
+<div class="checks"><label><input type="checkbox">lapiSwitch 빌드 성공(BUILD COMPLETE)</label><label><input type="checkbox">드라이버 설치 후 PC 재부팅</label><label><input type="checkbox">글로벌롬 압축 테스트 오류 없음</label><label><input type="checkbox">image 폴더 검사 초록색 통과</label></div>
+</section>
+
+<div class="part" id="b1"><b>PART B</b><span>태블릿이 도착하면 · 설치 전 준비</span></div>
+
+<section id="b1s"><div class="step">B1 · 가장 중요</div><h2>시스템 업데이트 하지 않기 + 버전 확인</h2>
+<div class="stop"><b>도착하자마자 시스템 업데이트(OTA)를 하지 마세요.</b>
+<p>lapiSwitch는 태블릿에 <b>지금 깔린 중국롬이 정해진 날짜보다 새것이면 작업을 막아요.</b> 업데이트를 받으면 작업을 못 하게 될 수 있어요. 첫 설정 때 Wi-Fi 연결은 건너뛸 수 있으면 건너뛰고, 연결했다면 "업데이트" 알림이 떠도 <b>나중에</b>를 눌러요. 설정의 시스템 업데이트 메뉴에 자동 다운로드·자동 설치 옵션이 있으면 꺼 두세요.</p></div>
+<h3>모델과 빌드 번호 확인</h3>
+<ol>
+<li>설정 → <b>태블릿 정보</b>(중국어: 关于平板电脑 / 关于本机 등, 롬마다 이름이 조금 달라요).</li>
+<li>모델이 <b>TB522FU</b>인지 봐요. Y900이라는 이름이어도 모델 번호가 다르면 이 매뉴얼은 해당이 안 돼요.</li>
+<li><b>빌드 번호</b>(版本号)를 찾아 사진을 찍어 둬요. 끝부분에 <code>260924C</code>처럼 <b>6자리 숫자 + C</b>가 있어요. 숫자는 날짜예요(26년 09월 24일).</li>
+</ol>
+<div class="tablewrap"><table><thead><tr><th>빌드 끝자리</th><th>판단</th></tr></thead><tbody>
+<tr><td><code>261026C</code> 이하 (예: 260924C, 261020C)</td><td><b>진행 가능.</b> lapiSwitch(aef3b81)의 허용 범위 안이에요. 한국 성공 사례는 <code>2.5.10.028 … 260924</code>였어요.</td></tr>
+<tr><td><code>261026C</code>보다 큼 (예: 261115C)</td><td><b>멈추세요.</b> 앱이 작업을 막아요. lapiSwitch 업데이트를 기다리거나, 커뮤니티에서 그 빌드의 성공 기록을 확인하세요. 설정 파일의 날짜 제한을 마음대로 올리는 건 검증 안 된 위험한 방법이에요.</td></tr>
+<tr><td>끝자리가 <code>W</code> (예: 261020W)</td><td>이미 글로벌롬이에요. 이 작업이 필요 없어요.</td></tr>
+</tbody></table></div>
+<div class="warn">부트로더 언락은 <b>하지 마세요.</b> 이 방법은 언락 없이 돼요(한국 성공 사례도 언락 안 함). 언락하면 Widevine L1(넷플릭스 고화질)·은행 앱 등에 문제가 생길 수 있고, 디시에서 넷플릭스 때문에 고생한 사례들이 대부분 언락한 기기였어요. 인터넷 가이드에서 "OEM 잠금 해제", "fastboot oem unlock" 이 나오면 이 매뉴얼에서는 건너뛰는 거예요.</div>
+</section>
+
+<section id="b2"><div class="step">B2 · 백업</div><h2>지워질 데이터 백업</h2>
+<p>설치하면 태블릿이 공장 초기화 상태가 돼요. 새로 산 기기라 백업할 게 없으면 넘어가도 돼요. 며칠 써 봤다면 아래를 PC나 클라우드에 옮겨 두세요.</p>
+<ul><li>사진·동영상·다운로드 파일 (USB로 PC에 복사)</li><li>메모, 게임 계정 연동 여부, 앱 로그인 정보</li><li>OTP·2단계 인증 앱을 이미 옮겼다면 복구 수단</li></ul>
+<p class="muted">lapiSwitch가 만드는 "원본 백업"은 태블릿 시스템 일부(파티션)를 위한 것이고, 내 사진·앱 백업이 아니에요.</p>
+</section>
+
+<section id="b3"><div class="step">B3 · 연결</div><h2>USB 디버깅 켜고 PC와 연결</h2>
+<ol>
+<li>배터리를 <b>50% 이상</b> 충전해요(80% 이상이면 더 좋아요).</li>
+<li>설정 → 태블릿 정보 → <b>빌드 번호</b>(版本号)를 <b>7번 연속 톡톡</b> 눌러요. "개발자 모드가 켜졌습니다" 비슷한 문구가 떠요. 잠금 비밀번호를 물으면 입력해요.</li>
+<li>설정에서 <b>개발자 옵션</b>(开发者选项)을 찾아요. 설정 맨 위 검색창에 "开发者" 또는 "developer"를 입력하면 빨라요.</li>
+<li>개발자 옵션 안의 <b>USB 디버깅</b>(USB调试)을 켜요. "OEM 잠금 해제"는 <b>건드리지 않아요.</b></li>
+<li>PC에서 <b>lapiSwitch</b>를 실행한 다음, 케이블로 태블릿을 PC에 꽂아요. 태블릿 화면 잠금은 풀어 둬요.</li>
+<li>태블릿에 "USB 디버깅을 허용하시겠습니까?"(允许USB调试吗?) 창이 뜨면 <b>"이 컴퓨터에서 항상 허용"</b>(始终允许…) 체크 → <b>허용</b>(允许).</li>
+<li>lapiSwitch의 <b>기기</b> 화면에서 모델 <b>TB522FU</b>, 연결 상태 <b>ADB</b>, 현재 펌웨어가 보이면 성공이에요.</li>
+</ol>
+<div class="tablewrap"><table><thead><tr><th>기기 화면에 이렇게 보이면</th><th>뜻과 대처</th></tr></thead><tbody>
+<tr><td>"덤프만 지원"</td><td>A5에서 고친 exe가 아니라 공식 배포판을 실행한 거예요. <code>C:\Y900\lapi\target\release\lapiSwitch.exe</code>를 실행하세요.</td></tr>
+<tr><td>연결 안 됨 / 기기 없음</td><td>태블릿 화면의 허용 창 확인 → 케이블 바꾸기 → PC의 다른 포트 → 드라이버 다시 확인(A6).</td></tr>
+<tr><td>"다른 ADB 서버가 기기 연결을 점유"</td><td>휴대폰 관리 프로그램, Android Studio, 다른 adb 창을 닫고 앱의 <b>ADB 서버 종료</b> 버튼을 눌러요. 태블릿에 허용 창이 다시 뜨면 허용.</td></tr>
+<tr><td>드라이버 경고</td><td>A6대로 설치하고 PC 재부팅. <b>드라이버 경고가 남아 있으면 C단계로 넘어가지 마세요.</b></td></tr>
+</tbody></table></div>
+<div class="checks"><label><input type="checkbox">빌드 번호 끝이 261026C 이하</label><label><input type="checkbox">시스템 업데이트 안 받음</label><label><input type="checkbox">백업 끝 (또는 백업할 것 없음)</label><label><input type="checkbox">배터리 50% 이상</label><label><input type="checkbox">lapiSwitch 기기 화면: TB522FU / ADB 연결 / 드라이버 경고 없음</label></div>
+</section>
+
+<div class="part" id="c1"><b>PART C</b><span>설치 · lapiSwitch로 글로벌롬 넣기</span></div>
+
+<section id="c1s"><div class="step">C1 · 설정</div><h2>펌웨어 플래싱 설정</h2>
+<div class="note"><b>"DeviceInfo 덤프"를 먼저 따로 해야 하나요?</b>
+<p>이 매뉴얼은 <b>권하지 않아요.</b> 덤프도 설치와 똑같이 TWRP를 거치는 과정이라 위험한 구간을 한 번 더 지나가는 셈이에요. 디시의 "로고 무한 반복" 사례도 덤프 도중에 생겼어요. 펌웨어 플래싱 작업 자체가 시작할 때 원본을 백업해요. (이슈 #2 성공자는 덤프로 먼저 테스트했어요. 선택은 본인 몫이에요.)</p></div>
+<ol>
+<li>왼쪽 메뉴에서 <b>펌웨어 플래싱 (리전 변경)</b>을 눌러요.</li>
+<li>사용자 데이터 초기화 안내를 읽고 동의 항목에 체크해요.</li>
+<li><b>폴더 선택</b>에서 A7의 <b>image 폴더</b>를 골라요.</li>
+<li>검사 결과에 <b>TB522FU / ROW / Lenovo</b>가 보이는지 확인해요. 오류가 나면 <a href="#e1">E절</a>을 보세요.</li>
+<li>다음 화면에서 아래 표처럼 골라요.</li>
+</ol>
+<div class="tablewrap"><table><thead><tr><th>항목</th><th>고를 값</th><th>이유</th></tr></thead><tbody>
+<tr><td>국가 코드</td><td><b>KR · 한국</b> (검색창에 "한국" 입력)</td><td>성공 사례 값. 이슈 #2 작성자는 국가 코드를 그대로 두면 Wi-Fi 문제가 생길 수 있다고 했어요.</td></tr>
+<tr><td>롤백 인덱스</td><td><b>초기화(기본값)</b></td><td>설치할 롬이 기기 기록보다 "옛날 것"으로 판정돼 부팅이 막히는 걸 방지해요. 성공 사례 값.</td></tr>
+<tr><td>사용자 데이터</td><td>초기화 (바꿀 수 없음)</td><td>리전을 바꾸면 반드시 초기화돼요.</td></tr>
+<tr><td>백업 위치</td><td>기본값 그대로</td><td><code>%LOCALAPPDATA%\lapiSwitch</code>. 여유 공간만 확인.</td></tr>
+</tbody></table></div>
+<p class="muted">참고: 성공 사례(18.5.11.047) 검사 화면의 펌웨어 롤백 인덱스는 <code>boot 1749081600</code>, <code>vbmeta_system 1785888000</code>이었어요. 같은 롬이면 같은 값이 나와야 해요.</p>
+</section>
+
+<section id="c2"><div class="step">C2 · 실행</div><h2>최종 확인 → 플래싱 시작 → 기다리기</h2>
+<ol>
+<li><b>최종 확인</b> 화면에서 모델·ROW·KR·초기화·폴더 경로를 한 번 더 읽어요.</li>
+<li><b>플래싱 시작</b>을 눌러요.</li>
+<li>이제부터는 <b>아무것도 건드리지 않는 게</b> 일이에요. 앱이 재부팅 확인 창을 띄우면 그때만 안내대로 눌러요.</li>
+</ol>
+<div class="stop"><b>진행 중 절대 하지 말 것</b>
+<p>USB 케이블 뽑기 · PC 끄기/절전 · lapiSwitch 닫기 · 태블릿 전원 버튼 길게 누르기 · 다른 adb 프로그램 실행</p></div>
+<h3>진행 단계와 태블릿 화면</h3>
+<div class="tablewrap"><table><thead><tr><th>앱 단계 (총 10단계)</th><th>무슨 일 / 태블릿 화면</th></tr></thead><tbody>
+<tr><td>1 파일 검사</td><td>롬 폴더를 다시 검사해요.</td></tr>
+<tr><td>2 기기·슬롯 확인</td><td>ADB로 모델과 현재 롬을 확인해요. 버전 제한도 여기서 검사해요.</td></tr>
+<tr><td>3 원본 백업</td><td>태블릿이 <b>EDL 모드</b>(화면이 꺼진 것처럼 보임)로 들어가요. 원본 파티션을 PC에 백업해요.</td></tr>
+<tr><td>4 GPT·TWRP 준비</td><td>TWRP(작업용 임시 화면)를 넣을 준비를 해요.</td></tr>
+<tr><td>5 TWRP 연결</td><td>태블릿에 <b>TWRP 화면</b>이 떠요. 앱이 연결을 기다려요(<b>최대 3분</b>).</td></tr>
+<tr><td>6 DeviceInfo 변경·검증</td><td>리전을 PRC → ROW로 바꾸고, 다시 읽어서 확인해요.</td></tr>
+<tr><td>7 EDL 연결</td><td>다시 EDL 모드로 들어가요(최대 3분 대기).</td></tr>
+<tr><td>8 원본 복구·검증</td><td>TWRP 준비로 바꿨던 부분을 원래대로 돌려놔요.</td></tr>
+<tr><td>9 펌웨어 설치</td><td>글로벌롬을 써요. <b>가장 오래 걸려요</b>(진행률 약 20% → 99%).</td></tr>
+<tr><td>10 마무리·재부팅</td><td>국가 코드를 KR로 바꾸고 확인한 뒤 재부팅해요.</td></tr>
+</tbody></table></div>
+<div class="warn"><b>"연결을 기다립니다" 화면에서</b>
+<p>30초가 지나면 <b>작업 중지</b> 버튼이 생기는데, 누르지 말고 기다려요. 3분 안에 연결되면 그냥 넘어가요.</p>
+<p>1분이 넘도록 안 넘어가면 <b>케이블은 그대로 둔 채</b> PC의 장치 관리자(시작 버튼 우클릭 → 장치 관리자)를 열어 느낌표(!) 뜬 장치가 있는지 봐요. 있으면 그 장치에 드라이버를 설치해요(TWRP 대기 중이면 Google USB 드라이버, EDL 대기 중이면 Qualcomm 드라이버). 일반적인 조치이고 Y900에서 검증된 방법은 아니에요.</p>
+<p>3분이 지나면 앱이 백업과 기록을 남기고 멈춰요. 이때 당황해서 케이블을 뽑거나 전원을 누르지 말고 <a href="#e1">E절</a>로 가세요.</p></div>
+</section>
+
+<section id="c3"><div class="step">C3 · 완료</div><h2>완료 화면과 첫 부팅</h2>
+<ol>
+<li>앱에 <b>100% · 10/10 · "펌웨어 쓰기와 마무리 작업을 완료했습니다"</b>가 나오면 성공이에요.</li>
+<li>완료 화면에 나온 <b>백업 폴더와 로그 위치</b>를 사진 찍어 둬요.</li>
+<li>태블릿이 재부팅돼요. 첫 부팅은 몇 분 걸릴 수 있어요. 로고에서 잠깐 오래 멈춰도 5~10분은 기다려요.</li>
+<li>첫 설정 화면(언어 선택)이 나오면 <b>한국어</b>를 골라 설정을 진행해요. 구글 계정 로그인이 돼요.</li>
+</ol>
+<div class="success"><b>한국 성공 사례 결과</b><p>국가 코드 KR 재읽기 검증 → 재부팅 → 설정에서 <b>Lenovo Yoga Tab Plus Gen 2 / TB522FU</b>로 표시 → 정상 동작. (글로벌판 이름이 Yoga Tab Plus Gen 2예요. 정상이에요.)</p></div>
+</section>
+
+<div class="part" id="d1"><b>PART D</b><span>끝난 뒤 · 확인하고 보관하기</span></div>
+
+<section id="d1s"><div class="step">D1 · 확인</div><h2>잘 됐는지 확인할 것</h2>
+<div class="checks">
+<label><input type="checkbox">설정 → 태블릿 정보: 모델 TB522FU, 빌드에 ROW/ZUI 18.5.11 표시</label>
+<label><input type="checkbox">Wi-Fi, 블루투스, 소리, 터치, 카메라</label>
+<label><input type="checkbox">Play 스토어 로그인·앱 설치</label>
+<label><input type="checkbox">Widevine: Play 스토어의 "DRM Info" 앱에서 Widevine <b>L1</b> 표시</label>
+<label><input type="checkbox">넷플릭스 등 OTT 재생</label>
+</div>
+<div class="tablewrap"><table><thead><tr><th>알려진 것</th><th>내용 (출처)</th></tr></thead><tbody>
+<tr><td>OTA 업데이트</td><td>전환 후 OTA 2번을 문제없이 설치했다는 보고 1건(이슈 #2). 한국 사례는 미확인.</td></tr>
+<tr><td>키보드 액세서리</td><td>중국판 정품 키보드는 작동하지만 <b>백라이트 색상 변경이 안 된다</b>는 보고 1건(이슈 #2).</td></tr>
+<tr><td>Widevine L1 / 넷플릭스</td><td>이 방법은 언락을 안 해서 유지될 가능성이 높지만, Y900에서 확인한 공개 기록은 아직 못 찾았어요. L1이 아니면 디시의 attestation 관련 글을 참고하되, <b>다른 사람의 키를 넣는 방법은 쓰지 마세요</b>(보안·약관 문제).</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="d2"><div class="step">D2 · 보관과 금지</div><h2>꼭 보관할 것, 하지 말 것</h2>
+<h3>보관</h3>
+<ul>
+<li>탐색기 주소창에 <code>%LOCALAPPDATA%\lapiSwitch</code>를 붙여넣고 Enter → 그 <b>폴더 전체</b>를 USB나 클라우드에 복사해요. 원본 백업·로그·작업 기록(state.json, history)이 들어 있어요. 나중에 원래대로 돌리거나 문제를 해결할 때 필요해요.</li>
+<li><code>C:\Y900\lapi</code>(고친 소스와 exe)와 롬 압축파일도 보관해요.</li>
+<li>이 백업은 <b>내 기기 전용</b>이에요. 다른 사람 기기에 쓰면 안 돼요. 백업이나 로그를 인터넷에 올릴 때는 시리얼 번호가 들어 있을 수 있으니 주의해요.</li>
+</ul>
+<h3>하지 말 것</h3>
+<ul>
+<li>부트로더 언락/리락 (lapiSwitch에도 메뉴가 있지만 쓰지 마세요)</li>
+<li>"DeviceInfo 수정" 메뉴로 값 바꾸기 — 개발자가 "필드 구조를 깊이 이해하지 못하면 쓰지 말라"고 경고했어요.</li>
+<li>Lenovo Software Fix의 Rescue — 기기 상태에 따라 중국롬을 다시 쓸 수 있어요(미확인).</li>
+</ul>
+</section>
+
+<div class="part" id="e1"><b>PART E</b><span>문제가 생겼을 때</span></div>
+
+<section id="e1s"><div class="step">E1 · 기본 원칙</div><h2>당황하지 말고 먼저 할 일</h2>
+<ol>
+<li><b>케이블을 뽑지 말고, 앱을 닫지 말아요.</b> 앱 화면을 사진으로 찍어요(단계, 오류 문구).</li>
+<li>lapiSwitch는 단계마다 기록을 남겨서 <b>이어하기</b>와 <b>원본 복구</b>가 돼요. 앱이 안내하는 쪽을 먼저 따라요.</li>
+<li>새로 플래싱을 시작하거나, 인터넷에서 본 명령어를 섞어 쓰지 마세요. 상황이 더 꼬여요.</li>
+<li>그래도 안 되면 사진·로그(<code>%LOCALAPPDATA%\lapiSwitch\logs</code>)를 챙겨 커뮤니티에 질문해요. 로그에서 시리얼 번호는 가려요.</li>
+</ol>
+</section>
+
+<section id="e2"><div class="step">E2 · 증상별</div><h2>증상별 대처표</h2>
+<div class="tablewrap"><table><thead><tr><th>증상 / 문구</th><th>대처</th></tr></thead><tbody>
+<tr><td>"이 기기는 DeviceInfo 덤프만 지원합니다"</td><td>고치지 않은 exe예요. A5에서 만든 <code>C:\Y900\lapi\target\release\lapiSwitch.exe</code>를 실행하세요.</td></tr>
+<tr><td>버전 제한 검사 실패 / "지원되는 순정롬 버전으로 확인하지 못했습니다"</td><td>태블릿 롬이 허용 날짜(261026C)보다 새것이거나 순정롬이 아니에요. <b>계속하지 말고</b> 취소하세요. 기기에는 아직 아무것도 안 썼어요.</td></tr>
+<tr><td>"알 수 없는 키로 서명되어 있습니다"</td><td>Lenovo 정식 서명이 아닌 롬이에요. 다른 곳에서 롬을 다시 받으세요.</td></tr>
+<tr><td>"선택한 펌웨어는 …용입니다" / "리전 … 일치하지 않습니다"</td><td>다른 모델 롬이거나 CN 롬을 골랐어요. ROW 롬의 image 폴더를 고르세요.</td></tr>
+<tr><td>"압축된 이미지(.zst)는 지원하지 않습니다"</td><td>압축이 덜 풀렸어요. 7-Zip으로 전체를 다시 풀어요.</td></tr>
+<tr><td>"필수 이미지가 없습니다" / "EDL 로더를 찾을 수 없습니다"</td><td>image 폴더를 잘못 골랐거나 압축 풀기가 실패했어요. 다른 롬에서 파일만 가져오지 말고 전체를 다시 풀어요.</td></tr>
+<tr><td>"Fastboot에서는 시작할 수 없습니다"</td><td>태블릿이 Fastboot 화면이에요. 플래싱 전 대기 상태라면 화면의 <b>START</b>가 선택된 상태에서 전원 버튼을 짧게 눌러 Android로 부팅한 뒤 다시 연결해요.</td></tr>
+<tr><td>TWRP / EDL 연결 대기 3분 초과로 멈춤</td><td>앱이 백업과 기록을 남겨 둔 상태예요. 장치 관리자에서 드라이버를 확인한 뒤 앱의 <b>이어하기</b>를 시도해요. 안 되면 <b>원본 복구</b>(TWRP 또는 EDL 연결 상태에서 시작 가능)를 진행해요.</td></tr>
+<tr><td>레노버 로고 → CrashDump → 로고 무한 반복</td><td>디시 사례: 덤프 중 TWRP 대기 시간 초과 뒤에 이렇게 됐고, 남아 있던 recovery 부팅 명령(misc)과 부팅 슬롯을 바로잡아 <b>데이터 손실 없이 복구</b>했어요. 복구 가이드: <a href="https://gall.dcinside.com/board/view/?id=tabletpc&amp;no=1459555">디시 태블릿PC 갤러리 1459555</a>. 이 매뉴얼 v1에서는 그 글의 내용을 직접 검토하지 못했어요. 혼자 명령어를 치기 전에 커뮤니티에 로그와 함께 물어보세요.</td></tr>
+<tr><td>완료 후 부팅이 안 되고 로고 반복</td><td>10분 기다려도 같으면 앱의 기록을 보존한 채 커뮤니티에 질문해요. 롬을 다른 버전으로 바로 다시 쓰지 마세요.</td></tr>
+</tbody></table></div>
+<p class="muted">앱의 <b>원본 복구</b>는 백업해 둔 GPT·Recovery·vendor_boot와(바뀌었다면) DeviceInfo를 되돌리는 기능이에요. 설치된 펌웨어 전체를 예전 버전으로 되돌리는 기능은 아니에요.</p>
+</section>
+
+<section id="f1"><div class="step">F · 용어</div><h2>처음 보는 단어 정리</h2>
+<div class="tablewrap"><table><thead><tr><th>단어</th><th>쉬운 설명</th></tr></thead><tbody>
+<tr><td>롬(ROM) / 펌웨어</td><td>태블릿에 깔리는 운영체제 전체. 휴대폰의 Windows 같은 것.</td></tr>
+<tr><td>CN(PRC) / ROW</td><td>중국 내수판 / 글로벌판(Rest Of World). 빌드 끝 글자 C / W.</td></tr>
+<tr><td>펌업 / 플래싱</td><td>롬을 태블릿 저장공간에 새로 쓰는 일.</td></tr>
+<tr><td>빌드(build)</td><td>소스 코드(설계도)를 실행 파일(exe)로 만드는 일. 빌드 번호는 롬의 버전 이름.</td></tr>
+<tr><td>DeviceInfo</td><td>태블릿 깊은 곳에 있는 기기 정보 칸. 여기의 "리전" 값이 PRC면 글로벌롬이 부팅을 거부해요. 이걸 ROW로 바꾸는 게 핵심이에요.</td></tr>
+<tr><td>ADB</td><td>켜진 Android와 PC가 대화하는 통로. USB 디버깅을 켜야 열려요.</td></tr>
+<tr><td>EDL (9008 모드)</td><td>퀄컴 칩의 비상 작업 모드. 화면이 꺼진 것처럼 보이지만 PC와 연결돼 있어요.</td></tr>
+<tr><td>TWRP</td><td>작업용 임시 복구 화면. lapiSwitch가 잠깐 넣었다가 원래대로 되돌려요.</td></tr>
+<tr><td>롤백 인덱스</td><td>"이것보다 옛날 롬은 못 깐다"는 기록. 초기화하면 이 제한이 풀려요.</td></tr>
+<tr><td>부트로더 언락</td><td>시스템 검사를 끄는 것. 이 매뉴얼에서는 안 해요.</td></tr>
+<tr><td>Widevine L1</td><td>넷플릭스 등에서 고화질 재생을 허락받는 보안 등급.</td></tr>
+<tr><td>SHA-256(해시)</td><td>파일의 지문. 한 글자만 달라도 완전히 다른 값이 나와서 파일이 같은지 확인할 수 있어요.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="g1"><div class="step">G · 출처와 신뢰도</div><h2>이 매뉴얼이 기댄 자료</h2>
+<div class="tablewrap"><table><thead><tr><th>자료</th><th>쓴 곳</th><th>신뢰도 판단</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/corrupt3904/lapiSwitch/tree/aef3b811c78eea09e6791eef8d040b4def2872f3">lapiSwitch 소스 aef3b81</a> · <a href="https://github.com/corrupt3904/lapiSwitch/blob/aef3b811c78eea09e6791eef8d040b4def2872f3/README.ko.md">한국어 README</a></td><td>작업 단계, 버전 제한, 화면 문구, 서명 검사, 수정할 줄</td><td><span class="rel hi">높음</span> 원본 코드 직접 확인</td></tr>
+<tr><td><a href="https://github.com/corrupt3904/lapiSwitch/issues/1">이슈 #1 개발자 답변</a></td><td>TB522FU 쓰기는 실기기 테스트 성공, 개인 판단으로 비활성, 직접 빌드 방법</td><td><span class="rel hi">높음</span> 개발자 본인</td></tr>
+<tr><td><a href="https://github.com/corrupt3904/lapiSwitch/issues/2">이슈 #2 성공 보고</a></td><td>PRC→ROW 성공, OTA, 키보드 백라이트, 국가 코드</td><td><span class="rel mid">중간</span> 사용자 1명. 구버전이라 codename도 바꿨고, 언락도 했음(이 매뉴얼은 둘 다 불필요)</td></tr>
+<tr><td><a href="https://github.com/corrupt3904/lapiSwitch/releases/tag/v0.1.0-pre.2">lapiSwitch v0.1.0-pre.2 릴리즈 노트</a></td><td>배포판은 TB522FU 덤프만, 버전 상한</td><td><span class="rel hi">높음</span></td></tr>
+<tr><td>한국 사용자 성공 가이드 HTML (2026-11-14 개정)</td><td>성공 빌드, KR·롤백 설정, 결과 화면</td><td><span class="rel mid">중간</span> 1대 성공. 그 문서는 구 커밋 ab38212 기준</td></tr>
+<tr><td>디시 "y900 글롬 작업 조심하셈" 글</td><td>덤프 중 TWRP 시간 초과 → 로고 반복 사례</td><td><span class="rel mid">중간</span> 경고로만 사용</td></tr>
+<tr><td>디시 후기 (드라이버 inf 수동 설치)</td><td>A6 수동 설치 방법</td><td><span class="rel lo">낮음~중간</span> 1명 경험</td></tr>
+<tr><td><a href="https://github.com/miner7222/LTBox/issues/120">LTBox 이슈 #120</a></td><td>ROW 18.5.11.104 파일 이름</td><td><span class="rel mid">중간</span> 이름만</td></tr>
+<tr><td>Qualcomm / Microsoft / Rust / 7-Zip / Google 공식 페이지</td><td>설치 파일</td><td><span class="rel hi">높음</span></td></tr>
+<tr><td>HalabTech, XDA 드라이브 링크</td><td>롬 배포처</td><td><span class="rel lo">낮음</span> 앱의 서명 검사로 보완</td></tr>
+</tbody></table></div>
+<h3>v1에서 일부러 뺀 자료</h3>
+<ul>
+<li>Legion Y70 2026 글로벌롬 가이드: Motorola 폰용(MotoFlashPro, 언락키 방식)이라 Y900과 방법이 완전히 달라요.</li>
+<li>XDA의 "ROW 롬을 그냥 쓰면 부트루프 → 언락 후 DTB 수정" 방식: 언락이 필요하고, lapiSwitch 방식이 그 문제(리전 불일치)를 언락 없이 해결해요.</li>
+</ul>
+<h3>아직 확인 못 한 것 (다음 버전에서 보강)</h3>
+<ul>
+<li>디시 복구 가이드(1459555) 전체 내용, Y900의 EDL 수동 진입 방법</li>
+<li>Y900에서 전환 후 Widevine L1 유지 여부, OTA 후 상태 (한국 사용자 기록)</li>
+<li>18.5.11.104 롬으로 전환한 사례와 배포처</li>
+<li>현재 중국판 신품의 출고 롬 버전(261026C 넘는지)</li>
+</ul>
+<p class="muted">작성 2026-12-03 (한국 시간) · v1. 링크는 작성 시점 기준이며 이후 바뀔 수 있어요. 이 문서는 Lenovo나 lapiSwitch 개발자의 공식 문서가 아니에요.</p>
+</section>
+</main>
+<footer>Lenovo Legion Y900 13 · TB522FU 글로벌롬 펌업 매뉴얼 v1 · 2026-12-03<br>외부 폰트·이미지·추적 스크립트 없는 단일 HTML</footer>
+<script>document.querySelectorAll('.copy').forEach(function (button) {
+  button.addEventListener('click', async function () {
+    var code = button.parentElement.querySelector('code');
+    var copied = false;
+    try { await navigator.clipboard.writeText(code.textContent); copied = true; }
+    catch (e) {
+      var sel = window.getSelection(); var range = document.createRange();
+      range.selectNodeContents(code); sel.removeAllRanges(); sel.addRange(range);
+      try { copied = document.execCommand('copy'); } catch (e2) {}
+    }
+    button.textContent = copied ? '복사 완료' : '선택됨 · Ctrl+C';
+    setTimeout(function () { button.textContent = '복사'; }, 2400);
+  });
+});</script>
+</body></html>
