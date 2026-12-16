@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lenovo Legion Y900 13 (TB522FU) 중국판을 공식 글로벌롬(ROW)으로 바꾸는 따라하기 매뉴얼과 자동화 키트.">
+<title>Y900 13 글로벌롬 펌업 · 따라하기 v5</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#172235;--muted:#5d6b7b;--line:#e1e6ec;--brand:#0f6e69;--brand2:#e6f4f2;--warn:#b86e00;--warnbg:#fff6e5;--red:#b42323;--redbg:#fdeeee;--ok:#1d7a4d;--okbg:#e9f6ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Segoe UI","Malgun Gothic",sans-serif}
+header{background:#13263b;color:#fff;padding:38px max(20px,calc((100vw - 860px)/2)) 30px}
+header .tag{font-size:12px;letter-spacing:2px;font-weight:800;color:#7fd8d1}
+header h1{font-size:clamp(26px,4.5vw,38px);line-height:1.3;margin:10px 0 8px}
+header p{margin:0;color:#cfdbe8;max-width:720px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-36px 0 18px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.5;box-shadow:0 2px 10px rgba(20,40,60,.06)}
+.rule b{display:block;font-size:15.5px;margin-bottom:3px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(244,246,249,.95);backdrop-filter:blur(4px);padding:10px 0;display:flex;gap:10px;align-items:center}
+.track{flex:1;height:8px;background:#dde3ea;border-radius:9px;overflow:hidden}.fill{height:100%;width:0;background:var(--brand);transition:width .3s}
+.bar small{color:var(--muted);white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.phase{margin:26px 4px 10px;font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--brand)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px;display:grid;grid-template-columns:44px 1fr;gap:4px 14px}
+.step.done{border-color:#bfe3d0;background:#fbfefc}
+.num{width:40px;height:40px;border-radius:50%;background:var(--brand2);color:var(--brand);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.step.done .num{background:var(--brand);color:#fff}
+.step h2{margin:6px 0 4px;font-size:19px;line-height:1.4}
+.time{font-size:12.5px;color:var(--muted);font-weight:600;margin-left:6px}
+.step ol,.step ul{margin:6px 0;padding-left:20px}.step li{padding:2px 0}
+.body{grid-column:2}
+.check{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+.check input{width:18px;height:18px;accent-color:var(--brand)}
+kbd,code{font-family:Consolas,monospace;font-size:.9em;background:#eef2f6;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+kbd{border:1px solid #cfd6de;border-bottom-width:2px;background:#fff}
+.file{font-weight:700;color:#0b4f8a}
+.pill{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-red{background:var(--redbg);color:var(--red)}
+.box{border-radius:10px;padding:12px 16px;margin:10px 0;font-size:15px;line-height:1.6}
+.box p{margin:4px 0}.b-warn{background:var(--warnbg);border-left:4px solid #d08a1f}.b-red{background:var(--redbg);border-left:4px solid var(--red)}.b-ok{background:var(--okbg);border-left:4px solid var(--ok)}.b-info{background:#edf5fc;border-left:4px solid #1d7db5}
+.values{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#f5f8fb;border-radius:10px;padding:12px 16px;margin:8px 0;font-size:15px}
+.values div:nth-child(odd){color:var(--muted)}.values div:nth-child(even){font-weight:700}
+details{margin-top:8px}
+details>summary{cursor:pointer;color:#0b5f9e;font-size:14px;font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";transition:transform .2s;display:inline-block}
+details[open]>summary::before{transform:rotate(90deg)}
+details .more{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px;font-size:15px;color:#263447}
+.more table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.more td,.more th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.more th{background:#f1f5f8}
+.sos{background:var(--card);border:2px solid #e3a4a4;border-radius:14px;padding:18px 20px;margin:22px 0}
+.sos h2{margin:0 0 6px;color:var(--red);font-size:20px}
+.sos ol{margin:6px 0;padding-left:20px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-bottom:10px}
+.sec>details{margin:0}.sec>details>summary{font-size:16px;color:var(--ink);padding:12px 0;width:100%}
+.sec .more{border-top:1px solid var(--line);margin:0 0 14px}
+a{color:#0a64b0;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30px}
+@media(max-width:640px){.rules{grid-template-columns:1fr;margin-top:-26px}.step{grid-template-columns:1fr;padding:16px}.body{grid-column:1}.num{width:34px;height:34px;font-size:16px}header{padding:28px 18px 40px}}
+@media print{.bar,.btn{display:none}details{display:block}details>summary::before{content:""}header{background:#fff;color:#000}header p{color:#333}.rules{margin-top:0}body{background:#fff}}
+</style></head>
+<body>
+<header>
+<div class="tag">LEGION Y900 13 · TB522FU · 중국판 → 글로벌롬</div>
+<h1>Y900 13 글로벌롬 펌업<br>따라하기</h1>
+<p>Lenovo 공식 글로벌롬(ROW)을 설치해요. 커스텀롬·루팅이 아니에요. 아래 8단계만 순서대로 하면 돼요. 더 알고 싶은 곳은 <b>상세보기</b>를 눌러 펼치세요.</p>
+</header>
+<main>
+<div class="rules">
+<div class="rule"><b>데이터가 지워져요</b>태블릿의 사진·앱·계정이 전부 삭제돼요.</div>
+<div class="rule"><b>진행 중 손대지 않기</b>설치 중엔 케이블·PC·태블릿을 건드리지 않아요. 다른 USB 장치도 꽂거나 빼지 않아요.</div>
+<div class="rule"><b>업데이트·언락 금지</b>태블릿 시스템 업데이트와 부트로더 언락은 하지 않아요. 기본 경로는 <b>잠긴 부트로더</b>예요.</div>
+</div>
+<div class="box b-warn"><p><b>위험을 솔직하게:</b> 이 방법(lapiSwitch · 잠긴 부트로더)으로 Y900 13을 바꾼 과정이 <b>공개된 성공 사례는 아직 없어요.</b> 잠긴 채로 성공했다는 주장 2건(방법 미공개), 언락한 뒤 성공 1건, 실패 1건(AI 도움으로 복구, 전문가 수준의 명령이 필요했음)이 전부예요. lapiSwitch도 TB522FU를 "실기기 미검증"으로 표시해요. 아래 <a href="#risk">위험과 보고 사례</a>를 먼저 읽고 결정하세요.</p></div>
+
+<div class="bar"><div class="track"><div class="fill" id="fill"></div></div><small id="prog">0 / 8</small><button class="btn" id="toggleAll" type="button">상세 모두 펼치기</button></div>
+
+<div class="phase">태블릿 없이 PC에서 미리</div>
+
+<section class="step" id="s1"><div class="num">1</div><div class="body">
+<h2>키트 풀기 <span class="time">2분</span></h2>
+<ol><li>받은 키트 ZIP을 오른쪽 클릭 → <b>속성</b> → 아래 <b>차단 해제</b> 체크 → 확인</li>
+<li><code>C:\Y900Kit</code> 폴더에 압축 풀기 (한글·띄어쓰기 없는 짧은 경로)</li></ol>
+<label class="check"><input type="checkbox" data-step="1">했어요</label>
+<details><summary>상세보기</summary><div class="more">
+<p>"차단 해제"를 안 하면 배치 파일을 실행할 때마다 Windows가 경고 창을 띄워요. 그래도 뜨면 <b>추가 정보 → 실행</b>을 누르면 돼요.</p>
+<p>PC 조건: Windows 10(1809 이상)/11 <b>64비트(x64)</b>, C드라이브 여유 공간 <b>60GB 이상</b>, 인터넷 연결. ARM 노트북은 안 돼요.</p>
+<p>키트 구성: <code>START_HERE.html</code>(이 문서), <code>0_STATUS</code>~<code>6_CHECK_BACKUP.bat</code>, <code>scripts</code>(자동화 스크립트), <code>files</code>(lapiSwitch 원본 소스), <code>AI_GUIDE.md</code>(AI 지시서), <code>HANDOFF.md</code>(개발 인수인계).</p>
+</div></details>
+</div></section>
+
+<section class="step" id="s2"><div class="num">2</div><div class="body">
+<h2>PC 자동 준비 <span class="time">30~60분</span></h2>
+<ol><li><span class="file">1_SETUP_PC.bat</span> 더블클릭</li>
+<li>관리자 권한 창이 뜰 때마다 <b>예</b> (3~6번)</li>
+<li>마지막에 초록색 <b>PC 준비가 끝났습니다</b> 확인. 재부팅하라고 하면 재부팅</li></ol>
+<label class="check"><input type="checkbox" data-step="2">했어요</label>
+<details><summary>상세보기</summary><div class="more">
+<p>자동으로 하는 일 (중간에 멈추면 다시 실행하면 이어서 해요):</p>
+<table><tr><th>설치·작업</th><th>받는 곳</th></tr>
+<tr><td>7-Zip (24.09 이상)</td><td>7-zip.org 다운로드 페이지가 가리키는 공식 주소 (GitHub <code>ip7z/7zip</code> 또는 7-zip.org). 옛 버전(24.09 미만)이 깔려 있으면 자동으로 업데이트해요. 7-Zip 설치 파일은 원래 디지털 서명이 없어요</td></tr>
+<tr><td>VS Build Tools 2022 (C++)</td><td>Microsoft 공식 · 서명 확인</td></tr>
+<tr><td>Rust</td><td>rustup.rs 공식</td></tr>
+<tr><td>lapiSwitch 빌드</td><td>키트에 든 원본 소스(정식 릴리스가 아닌 main 커밋 d836a89, 2026-12-14)의 설정 <b>1줄</b>만 바꿔서 직접 빌드 → <code>C:\Y900\lapi</code></td></tr>
+<tr><td>adb (사전 점검용)</td><td>Google 공식 · 서명 확인</td></tr>
+<tr><td>Google USB 드라이버 (비상용)</td><td>Google 공식 · 저장소에 추가만 함</td></tr>
+<tr><td>Qualcomm USB 드라이버</td><td>Qualcomm 공식 GitHub · 서명 확인. 설치 프로그램은 검은 창이 잠깐 떴다 닫혀요(누를 것 없음). 일부 Windows 11 빌드에서는 이 설치 프로그램이 실패해서, 키트가 풀린 드라이버(<code>qcwdfser.inf</code>, 카탈로그 서명 확인)를 Windows 기본 도구(pnputil)로 직접 추가해요</td></tr></table>
+<p><b>Qualcomm 드라이버가 [필요]로 남으면:</b> <span class="file">1_SETUP_PC.bat</span>를 다시 실행하고(관리자 권한 창에서 <b>예</b>) → PC 재부팅 → <span class="file">0_STATUS.bat</span>로 확인하세요. 설치 기록은 <code>C:\ProgramData\Qualcomm\QUD</code>에 남아요.</p>
+<p><b>왜 직접 빌드하나요?</b> lapiSwitch 공식 배포판은 Y900 13을 "덤프만 지원"으로 막아 둬요. 개발자가 GitHub 이슈 #1에서 "실기기 테스트는 성공했고, 공식으로 켜지 않는 건 개인 판단이다. 개인 용도면 <code>deviceinfo_write</code>를 true로 바꿔 직접 빌드하라"고 답했어요. 스크립트는 그 한 줄만 바꾸고, 바꾸기 전후의 파일 지문(SHA-256)을 검사해요.</p>
+<p>오류가 나면 빨간 <b>[STOP]</b> 줄에 해결 방법이 적혀 있어요. 기록은 <code>C:\Y900Kit\logs</code>에 남아요.</p>
+</div></details>
+</div></section>
+
+<section class="step" id="s3"><div class="num">3</div><div class="body">
+<h2>글로벌롬 준비 <span class="time">다운로드 수십 분~몇 시간</span></h2>
+<ol><li><span class="file">2_GET_ROM.bat</span> 더블클릭 → <kbd>Y</kbd> Enter</li>
+<li>9.4GB를 받고 → 파일 지문(SHA-256) 확인 → 압축 검사 → 풀기 → 롬 검사까지 자동으로 해요</li>
+<li>초록색 <b>글로벌롬 준비 완료</b> 확인</li></ol>
+<div class="box b-info"><p>자동 다운로드가 안 되면 브라우저 창이 열려요. <b>다운로드 → 무시하고 다운로드</b>로 받고, 파일을 <code>C:\Y900\rom</code>에 넣은 뒤 다시 실행하세요.</p></div>
+<label class="check"><input type="checkbox" data-step="3">했어요</label>
+<details><summary>상세보기</summary><div class="more">
+<div class="values"><div>파일</div><div><code>TB522FU_ROW_OPEN_USER_Q32800.1_A17_ZUI_18.5.11.047_ST_260828.rar</code></div><div>크기</div><div>약 9.4GB (<code>10,080,773,677</code>바이트)</div><div>SHA-256</div><div><code>E4626DBF50DA1FC8CFB65688055801B91FCB3489925DC3FAAA81822773E63F5F</code></div><div>받는 곳</div><div><a href="https://drive.google.com/file/d/1VPJjokqPI_NgyL229jP-8Ni1Wyb_hHhA/view">구글 드라이브</a> (XDA 포럼 TB522FU 글 7번 댓글 공유)</div></div>
+<p><b>실측 값 (2026-12-04, 받은 파일로 확인):</b> 위 크기·SHA-256과 같으면 같은 파일이에요. 7-Zip 테스트 통과. 풀면 <b>16.9GB · 파일 129개 · super 조각 8개</b>. 빌드 지문 <code>qti/TB522FU/TB522FU:17/CQ2A.260712.001-CP2A.260605.016/11.047.260828W:user/release-keys</code>. lapiSwitch 검사 화면의 롤백 값 <code>boot 1749081600</code>, <code>vbmeta_system 1785888000</code>.</p>
+<p><span class="file">2_GET_ROM.bat</span>는 이 이름의 RAR을 쓰기 전에 크기와 SHA-256을 확인하고(1분쯤), 다르면 멈춰요. 파일은 자동으로 지우지 않아요. 받다가 끊긴 <code>.rar.part</code> 파일은 지우지 마세요. 다시 실행하면 이어 받아요.</p>
+<p><span class="pill p-warn">제3자 배포</span> Lenovo가 공개 배포하는 곳은 없어요. 대신 이 빌드는 한국 성공 주장(2026-11-08, 원문 미확인)과 이름·형식(RAR)이 같고, 설치 전에 lapiSwitch가 <b>Lenovo 서명키·모델·리전</b>을 검사해서 변조된 롬은 시작하지 않아요.</p>
+<table><tr><th>알려진 ROW 빌드</th><th>상태</th></tr>
+<tr><td>18.5.11.047 (260828)</td><td><span class="pill p-ok">추천</span> 한국 성공 주장(원문 미확인)의 빌드</td></tr>
+<tr><td>18.5.11.055 (260904)</td><td>존재 확인 (Lenovo GPL 저장소 이슈 · lapiSwitch 테스트 값). 전환 기록 없음</td></tr>
+<tr><td>18.5.11.104 (261020)</td><td>파일 이름만 확인. 전환 기록 없음</td></tr></table>
+<p>다른 곳에서 받은 롬은 압축을 풀어 <code>C:\Y900\rom</code> 아래에 두고 <span class="file">3_CHECK_ROM.bat</span>로 검사하세요. 그 아래 <code>image</code> 폴더(<code>vbmeta_system.img</code>가 있는 폴더)를 찾아 필수 파일·압축 상태·모델·리전을 봐요. 못 찾으면 폴더 선택 창이 떠요. 중국판(CN) 롬이면 검사에서 멈춰요. (Lenovo 서명 검사는 lapiSwitch가 해요)</p>
+<p><b>Lenovo Software Fix로 받으면 안 되나요?</b> Lenovo 공식 문서에 "중국 본토 판매 태블릿은 지원하지 않으며, 강제로 복구하면 위험하다"고 나와 있어요. 쓰지 마세요.</p>
+</div></details>
+</div></section>
+
+<div class="phase">태블릿이 도착하면</div>
+
+<section class="step" id="s4"><div class="num">4</div><div class="body">
+<h2>업데이트 금지 · 버전 확인 <span class="time">5분</span></h2>
+<ol><li>첫 설정 중 업데이트 알림이 떠도 <b>나중에</b> (Wi-Fi는 건너뛸 수 있으면 건너뛰기)</li>
+<li>설정 → 태블릿 정보 → <b>빌드 번호</b> 사진 찍기</li>
+<li><code>_ST_</code> 뒤 6자리 날짜가 <b>261125 이하</b>인지 확인 (예: <code>…_ST_260924</code> → 통과)</li></ol>
+<label class="check"><input type="checkbox" data-step="4">했어요</label>
+<details><summary>상세보기</summary><div class="more">
+<p>lapiSwitch는 지금 깔린 중국롬이 2026-11-25 빌드보다 새것이면 작업을 막아요. 6단계의 사전 점검도 같은 기준으로 자동 검사해요.</p>
+<table><tr><th>알려진 중국판 빌드</th><th>판단</th></tr>
+<tr><td>ZUXOS 2.0.11.048 / 2.0.13.057 / 2.0.15.026 (260825)</td><td><span class="pill p-ok">통과</span></td></tr>
+<tr><td>ZUXOS 2.5.10.028 (260924)</td><td><span class="pill p-ok">통과</span> 한국 성공 주장(원문 미확인)의 출발 빌드</td></tr>
+<tr><td>ZUXOS 2.5.10.067 (261026)</td><td><span class="pill p-ok">통과</span> 키트 v4까지의 상한 (이 빌드에서의 전환 공개 보고도 아직 없음)</td></tr>
+<tr><td>2.5.10.076 (261103) · 2.5.10.107 (261125)</td><td><span class="pill p-warn">통과·보고 없음</span> 2.5.10.107이 허용 상한 (2026-12-16 기준 lapiSwitch가 허용한 최신. 내부 값 <code>10.076.261103C</code>·<code>10.107.261125C</code>, 화면 표기는 추정). <b>lapiSwitch가 막지 않을 뿐, 이 빌드에서 글로벌롬으로 바꾼 공개 보고는 아직 없어요.</b> 이 빌드로 도착했다면 진행할지는 기기 주인이 정해요</td></tr>
+<tr><td>261125보다 새 날짜</td><td><span class="pill p-red">중단</span> lapiSwitch 업데이트를 기다려요. 설정의 날짜 제한을 직접 올리는 건 검증 안 된 위험한 방법이에요</td></tr></table>
+<p><b>바로 하지 말고</b> 하루 이틀 써 보면서 화면·충전·USB 포트에 초기 불량이 없는지 먼저 확인하세요. 불량 기기로 작업하면 원인 구분이 어려워져요.</p>
+<p>화면에 날짜가 안 보이면 6단계 사전 점검이 내부 값(예: <code>10.028.260924C</code>)으로 확인해 줘요. 중국어 메뉴: 关于平板电脑(태블릿 정보), 版本号(빌드 번호).</p>
+</div></details>
+</div></section>
+
+<section class="step" id="s5"><div class="num">5</div><div class="body">
+<h2>USB 디버깅 켜고 연결 <span class="time">10분</span></h2>
+<ol><li>배터리 <b>70% 이상</b> 충전</li>
+<li>빌드 번호를 <b>7번 톡톡</b> → 개발자 옵션 → <b>USB 디버깅</b> 켜기</li>
+<li>데이터 케이블로 <b>PC 본체에 직접</b> 연결 (허브 X) → 태블릿 창에서 <b>항상 허용</b> 체크 → <b>허용</b></li>
+<li>작업 전 기록: Play 스토어의 <b>DRM Info</b> 앱 화면(Widevine, System ID) 사진 찍기</li></ol>
+<label class="check"><input type="checkbox" data-step="5">했어요</label>
+<details><summary>상세보기</summary><div class="more">
+<p>개발자 옵션은 설정 검색창에 <code>开发者</code> 또는 <code>developer</code>를 쳐서 찾을 수 있어요. USB 디버깅 = USB调试, 허용 = 允许, 항상 허용 = 始终允许.</p>
+<p><b>"OEM 잠금 해제"는 건드리지 마세요.</b> 이 키트의 기본 경로는 부트로더를 잠근 채로 진행해요(아래 "부트로더 언락 원칙"). 언락하면 Widevine L1·은행 앱 등에 문제가 생길 수 있어요.</p>
+<p>DRM Info 사진은 설치 후와 비교하려고 찍어요. Play 스토어가 없으면 이 단계는 건너뛰어도 돼요.</p>
+<p>케이블: 충전 전용 케이블은 안 돼요. 태블릿 상자에 든 케이블이나 파일 전송이 되던 케이블을 쓰세요. 데스크톱은 뒷면 USB 포트를 추천해요.</p>
+</div></details>
+</div></section>
+
+<section class="step" id="s6"><div class="num">6</div><div class="body">
+<h2>사전 점검 → lapiSwitch 열기 <span class="time">2분</span></h2>
+<ol><li>먼저: PC 재부팅 → Windows 설정에서 <b>업데이트 7일 일시 중지</b></li>
+<li><span class="file">4_RUN_LAPISWITCH.bat</span> 더블클릭 → 자동 사전 점검</li>
+<li>빨간 <span class="pill p-red">중단</span>이 있으면 그 줄대로 해결하고 다시 실행 (태블릿은 그대로예요)</li>
+<li>모두 통과하면 <b>시작</b> 입력 → lapiSwitch가 열려요</li>
+<li>lapiSwitch <b>기기</b> 화면: <code>TB522FU</code> · <code>ADB</code> 연결 · 슬롯 <code>a</code> · 드라이버 경고 없음</li></ol>
+<div class="box b-warn"><p>이 검은 창은 작업이 끝날 때까지 <b>닫지 마세요</b>. PC가 잠들지 않게 지키고, 끝나면 백업을 복사해요.</p></div>
+<label class="check"><input type="checkbox" data-step="6">했어요</label>
+<details><summary>상세보기: 사전 점검 항목</summary><div class="more">
+<p>읽기만 하는 검사예요. 태블릿에는 아무것도 쓰지 않아요. 결과는 <code>C:\Y900\records\preflight_날짜.txt</code>에 남아요.</p>
+<table><tr><th>항목</th><th>중단 기준</th></tr>
+<tr><td>PC 전원</td><td>노트북이 배터리로 동작 중</td></tr>
+<tr><td>Windows 재부팅 대기</td><td>업데이트 재부팅이 예약됨 (작업 중 강제 재부팅 방지)</td></tr>
+<tr><td>C드라이브</td><td>여유 10GB 미만</td></tr>
+<tr><td>충돌 프로그램</td><td>fastboot, QFIL, Software Fix, Android Studio, 안드로이드 에뮬레이터, scrcpy 등이 실행 중</td></tr>
+<tr><td>Qualcomm 드라이버</td><td>없음</td></tr>
+<tr><td>lapiSwitch</td><td>수정 빌드가 아님</td></tr>
+<tr><td>글로벌롬</td><td>검사 실패, ROW가 아님 (047이 아니면 주의)</td></tr>
+<tr><td>태블릿 연결</td><td>0대·2대 이상·미승인</td></tr>
+<tr><td>모델</td><td>TB522FU가 아님</td></tr>
+<tr><td>활성 슬롯 (v4부터)</td><td><code>_a</code>가 아님 (읽지 못해도 중단)</td></tr>
+<tr><td>현재 롬</td><td>261125C보다 새 빌드, 이미 글로벌롬, 순정 판별 불가</td></tr>
+<tr><td>부트로더</td><td>잠겨 있지 않으면 주의</td></tr>
+<tr><td>태블릿 배터리</td><td>50% 미만 (70% 미만은 주의)</td></tr></table>
+<p><b>활성 슬롯이 <code>_b</code>로 나오면:</b> 진행하지 말고 기기 주인과 상의하세요. lapiSwitch의 TWRP 준비는 슬롯과 상관없이 <code>vbmeta_a</code>만 지워서, <code>_b</code>에서는 제대로 적용되지 않을 수 있어요(코드로 확인한 사실, 실제 결과는 검증 안 됨). 보통은 시스템 업데이트(OTA)가 슬롯을 바꾸지만, 업데이트하면 펌웨어가 허용 범위(261125C)를 넘을 수 있어서 키트는 업데이트를 권하지 않아요.</p>
+<p>점검이 끝나면 adb 연결을 정리해요. lapiSwitch는 자체 USB 연결을 써서 adb가 켜져 있으면 충돌하기 때문이에요. 태블릿에 USB 디버깅 허용 창이 한 번 더 뜨면 <b>허용</b>을 누르세요.</p>
+<p>사전 점검의 Qualcomm 드라이버가 <span class="pill p-red">중단</span>이거나 lapiSwitch 기기 화면에 드라이버 경고가 있으면: <span class="file">1_SETUP_PC.bat</span> 다시 실행 → PC 재부팅 → 6단계부터 다시. (앱의 드라이버 설치 버튼은 키트와 같은 Qualcomm 설치 프로그램을 써서, 일부 Windows 11 빌드에서는 실패해요. 키트에는 예비 설치 방법이 들어 있어요.)</p>
+</div></details>
+</div></section>
+
+<section class="step" id="s7"><div class="num">7</div><div class="body">
+<h2>설치 <span class="time">30분~1시간</span></h2>
+<ol><li>왼쪽 메뉴 <b>펌웨어 플래싱 (리전 변경)</b> → 데이터 삭제 안내 동의</li>
+<li><b>폴더 선택</b> → 주소창에 <kbd>Ctrl</kbd>+<kbd>V</kbd> (롬 경로가 자동 복사돼 있어요) → 검사 결과 <b>TB522FU · ROW · Lenovo</b> 확인</li>
+<li>아래 값으로 고르고 <b>플래싱 시작</b></li></ol>
+<div class="values"><div>국가 코드</div><div><b>유지</b> (기본) · KR은 리허설 후 <span class="file">6_CHECK_BACKUP.bat</span>가 "KR 선택 가능"이라고 할 때만</div><div>롤백 인덱스</div><div>초기화 (기본값)</div><div>사용자 데이터</div><div>초기화 (자동)</div><div>백업 위치</div><div>기본값 그대로</div></div>
+<div class="box b-red"><p><b>시작 후에는 끝날 때까지 아무것도 만지지 않아요.</b> 다른 USB 장치(마우스·USB 메모리 등)도 꽂거나 빼지 마세요. 태블릿 화면이 꺼지거나(EDL) TWRP 화면이 나와도 정상이에요. 앱이 재부팅 확인을 물을 때만 안내대로 눌러요.</p></div>
+<label class="check"><input type="checkbox" data-step="7">했어요</label>
+<details><summary>상세보기: 진행 10단계</summary><div class="more">
+<table><tr><th>앱 단계</th><th>무슨 일 / 태블릿 화면</th></tr>
+<tr><td>1 파일 검사</td><td>롬 서명·모델·리전 검사</td></tr>
+<tr><td>2 기기·슬롯 확인</td><td>현재 롬 버전 제한 검사 (여기까진 읽기만)</td></tr>
+<tr><td>3 원본 백업</td><td>EDL 모드(화면 꺼진 것처럼 보임), 원본 파티션을 PC에 백업</td></tr>
+<tr><td>4 GPT·TWRP 준비</td><td>작업용 임시 화면(TWRP) 준비</td></tr>
+<tr><td>5 TWRP 연결</td><td>TWRP 화면, <b>최대 3분 대기</b> ← 디시 실패 사례가 멈춘 곳</td></tr>
+<tr><td>6 DeviceInfo 변경·검증</td><td>리전 PRC → ROW, 다시 읽어 확인</td></tr>
+<tr><td>7 EDL 연결</td><td>다시 EDL (최대 3분 대기)</td></tr>
+<tr><td>8 원본 복구·검증</td><td>TWRP 준비로 바꾼 부분을 되돌림</td></tr>
+<tr><td>9 펌웨어 설치</td><td>글로벌롬 쓰기, 가장 오래 걸림 (20% → 99%). 시작 직후 큰 막대가 잠시 20%에 멈춰 있거나 작은 글씨가 100%로 보여도 정상이에요. 완료 화면까지 손대지 않아요</td></tr>
+<tr><td>10 마무리·재부팅</td><td>(KR을 골랐다면) 국가 코드 칸 검사·쓰기 → 슬롯 a로 부팅 설정 → 재부팅</td></tr></table>
+<p>연결 대기 화면에서 30초 뒤 생기는 <b>작업 중지</b> 버튼은 누르지 말고 기다려요. 1분이 넘으면 아래 <b>비상 카드</b>를 보세요. <b>TWRP 연결이 3분을 넘겨 멈추면 그 자리에서 멈춰요.</b> 무작정 다시 시도하지 말고 비상 카드대로 해요.</p>
+<p><b>9단계(펌웨어 설치)가 시작되면 "원본 복구"는 더 이상 안 돼요.</b> 중국판 시스템 이미지는 백업되지 않아서, 그때부터는 글로벌롬을 다시 쓰는 쪽(이어하기)만 남아요.</p>
+<p><b>국가 코드는 왜 기본이 "유지"인가요?</b> KR을 고르면 lapiSwitch는 펌웨어를 다 쓴 <b>뒤에야</b> 태블릿의 국가 코드 칸 형식을 검사해요. 형식이 예상과 다르면 마지막 재부팅 전에 오류로 멈추고, [이어하기]를 해도 펌웨어를 다시 쓴 뒤 같은 곳에서 또 멈출 수 있어요. "유지"를 고르면 이 단계를 아예 건너뛰어요. 국가 코드는 CN으로 남아서 Wi-Fi·지역 설정이 조금 불편할 수 있지만 벽돌 위험은 아니에요.</p>
+<p><b>KR을 꼭 원하면: 리허설 먼저 (선택).</b> lapiSwitch의 "DeviceInfo 덤프"를 한 번 하면 원본 백업(<code>oemowninfo.img</code> 포함)과 <code>DeviceInfo.bin</code>이 생겨요. 그다음 <span class="file">6_CHECK_BACKUP.bat</span>(읽기만 함)이 "KR 선택 가능"이라고 할 때만 KR을 고르세요. 아니면 "유지". 이 검사는 국가 칸의 형식과 위치(롬의 GPT와 같은지)를 lapiSwitch와 같은 규칙으로 봐요. 덤프를 다른 폴더에 저장했다면 그 폴더를 고르라는 질문에 <b>Y</b>. 덤프 화면에서 <b>EDL 로더</b>를 고르라고 하면 롬 image 폴더의 <code>xbl_s_devprg_ns.melf</code>만 골라요. <code>xbl_s.melf</code>나 <code>.x</code>로 끝나는 파일은 고르지 않아요(선택 창에 같이 보여요).</p>
+<p><span class="pill p-warn">리허설도 태블릿에 써요</span> 덤프는 "읽기만" 하는 작업이 아니에요. 3~5단계와 똑같이 GPT 일부를 바꾸고 TWRP를 넣고 misc에 복구 표시를 쓴 뒤, TWRP에서 읽고 원래대로 되돌려요. 디시 실패 사례(#25160)도 덤프 중에 TWRP 3분 초과로 멈췄어요. 대신 새로운 종류의 위험은 아니고(플래싱도 같은 단계를 거쳐요), 실패해도 DeviceInfo가 아직 PRC인 가장 되돌리기 쉬운 상태에서 멈춰요. 그래도 위험 구간을 <b>한 번 더</b> 지나가는 것이라 기기 주인이 정해요. KR이 필요 없으면 리허설은 하지 마세요.</p>
+<p>롤백 인덱스: 같은 047 롬이면 검사 화면에 <code>boot 1749081600</code>, <code>vbmeta_system 1785888000</code>이 나와요(한국 성공 주장(원문 미확인)에 적힌 값이고, HANDOFF의 관문 3 값과 같아요).</p>
+</div></details>
+</div></section>
+
+<section class="step" id="s8"><div class="num">8</div><div class="body">
+<h2>완료 확인 · 백업 보관 <span class="time">15분</span></h2>
+<ol><li>앱에 <b>100% · 펌웨어 쓰기와 마무리 작업을 완료</b> 표시 → 태블릿 첫 부팅 (5~10분 기다려도 괜찮아요)</li>
+<li>한국어로 초기 설정 → 설정에 <b>Yoga Tab Plus Gen 2 / TB522FU</b> 표시면 성공</li>
+<li>lapiSwitch를 닫으면 검은 창이 백업을 <code>C:\Y900\records</code>에 복사해요 → <b>USB나 클라우드에 한 부 더</b></li></ol>
+<label class="check"><input type="checkbox" data-step="8">했어요</label>
+<details><summary>상세보기: 확인할 것 · 하지 말 것</summary><div class="more">
+<p><b>확인:</b> Wi-Fi·블루투스·소리·터치·카메라, Play 스토어, DRM Info(Widevine 레벨·System ID를 작업 전 사진과 비교), 넷플릭스 재생 사양, 키보드.</p>
+<p><b>넷플릭스가 L3·SD여도 롬 문제가 아닐 수 있어요.</b> 중국롬 그대로인 Y900 13에서도 DRM Info는 L1인데 넷플릭스 앱만 L3로 나온다는 기기 보유자 증언이 있어요(Reddit, 새 기기라 넷플릭스 인증 목록에 아직 없다는 추정). DRM Info가 L1이고 System ID가 5자리면 기기는 정상이에요. System ID가 10자리(<code>2147483647</code>)면 프로비저닝 실패라서 기록해 두세요.</p>
+<p><b>알려진 차이:</b> 중국판 정품 키보드의 백라이트 색 변경이 안 된다는 보고 1건. 전환 후 OTA 2회 정상 설치 보고 1건. (둘 다 언락 후 전환하고 다시 잠근 이슈 #2의 보고예요)</p>
+<p><b>하지 말 것:</b> 부트로더 언락/리락, lapiSwitch의 "DeviceInfo 수정" 메뉴, Widevine keybox/attestation 설치(루팅 필요·되돌릴 수 없음·키 출처 불명), Software Fix 복구, <code>%LOCALAPPDATA%\lapiSwitch</code> 폴더 삭제.</p>
+</div></details>
+</div></section>
+
+<section class="sos" id="sos">
+<h2>비상 카드 · 설치 중 문제가 생기면</h2>
+<ol>
+<li><b>케이블 뽑기 · 앱 닫기 · 전원 버튼 길게 누르기 금지.</b> 화면을 사진 찍어요.</li>
+<li><span class="file">5_DIAGNOSE.bat</span> 실행 → 태블릿이 지금 어떤 모드인지, 드라이버 문제가 있는지 알려줘요 (읽기만 해요).</li>
+<li><b>연결 대기 1분 이상 + 드라이버 문제 표시</b> → 아래 "ADB 드라이버 수동 연결". 3분 안에 연결되면 그대로 넘어가요.</li>
+<li><b>TWRP 연결 3분 초과로 멈춤 = 일단 정지.</b> 무작정 다시 시도하지 않아요. 케이블은 그대로 두고, <span class="file">5_DIAGNOSE.bat</span>를 실행하고, 화면을 사진 찍어요. lapiSwitch는 이때 자동으로 되돌리지 않아요(태블릿은 TWRP로 부팅하도록 표시된 채 남아요). 그다음 앱 화면을 확인하고 <b>이어하기</b> 또는 <b>원본 복구</b>(펌웨어 설치 시작 전에만 가능, TWRP 또는 EDL 연결 상태)를 판단해요.</li>
+<li><b>로고 → CrashDump(900E) 반복</b> → 케이블은 그대로, 다른 프로그램·명령(QFIL, edl, fastboot 등)은 쓰지 않아요. 화면을 사진 찍고, <code>%LOCALAPPDATA%\lapiSwitch\backup</code> 폴더를 USB 등에 <b>복사</b>해 두고(지우거나 옮기지 않기), <code>C:\Y900\records</code>와 <code>%LOCALAPPDATA%\lapiSwitch\logs</code>를 챙겨 도움을 요청해요 (로그 속 시리얼은 가려요). 이 상태에서는 lapiSwitch도 할 수 있는 일이 없어요(9008 모드만 열어요). 디시 #25160은 AI 도움으로 데이터 손실 없이 복구됐어요(전문가 수준의 명령이 필요했음).</li>
+<li>작업 중에는 lapiSwitch 기기 칸에 모드 대신 <b>"작업 중…"</b>만 보여요(작업 중엔 USB를 건드리지 않으려고 기기 확인을 멈춰서예요). 지금 모드가 궁금하면 <span class="file">5_DIAGNOSE.bat</span>로 봐요. <b>원본 복구</b>에서 EDL 로더를 고르라고 하면 롬 image 폴더의 <code>xbl_s_devprg_ns.melf</code>만 골라요.</li>
+</ol>
+<details><summary>ADB 드라이버 수동 연결 (TWRP 대기 중 드라이버 문제일 때)</summary><div class="more">
+<ol><li>시작 버튼 오른쪽 클릭 → <b>장치 관리자</b></li>
+<li>느낌표(!)가 붙은 장치 (보통 "기타 장치" 아래, 이름에 ADB·TB522FU·Android 등) 오른쪽 클릭 → <b>드라이버 업데이트</b></li>
+<li><b>내 컴퓨터에서 드라이버 찾아보기</b> → <b>컴퓨터의 사용 가능한 드라이버 목록에서 직접 선택</b></li>
+<li><b>모든 장치 표시</b> → 다음 → <b>디스크 있음</b> → <code>C:\Y900\usb_driver</code> 선택</li>
+<li><b>Android ADB Interface</b> 선택 → 경고 창이 뜨면 <b>예</b></li></ol>
+<p><span class="pill p-warn">일반 방법</span> 안드로이드 기기 공통 조치예요. Y900 TWRP에서 직접 검증한 기록은 아직 없어요. lapiSwitch는 adb.exe 없이 USB로 직접 통신해서, 이 연결(WinUSB)이 안 되면 TWRP를 못 찾고 3분 뒤 멈춰요.</p>
+</div></details>
+<details><summary>EDL 수동 진입 (참고 · Y900 미검증)</summary><div class="more">
+<p>형제 기종 Legion 태블릿(TB321FU·TB322FU) 사용자 보고: 전원을 완전히 끈 뒤 <b>볼륨 업을 누른 채 긴 쪽 USB-C 포트에 PC 케이블 연결</b> → 장치 관리자에 "Qualcomm HS-USB QDLoader 9008". <b>TB522FU(Y900 13)에서는 확인되지 않았고, 공식 문서도 없어요.</b> lapiSwitch의 안내가 요구할 때만 쓰세요.</p>
+</div></details>
+</section>
+
+<div class="phase">더 보기</div>
+
+<div class="sec" id="risk"><details><summary>위험과 보고 사례 (꼭 읽기)</summary><div class="more">
+<table><tr><th>보고</th><th>내용</th></tr>
+<tr><td><b>잠긴 채 성공 주장 2건</b></td><td>① 한국 성공 주장(원문 미확인) 1대(2.5.10.028 → ROW 047, KR, 롤백 초기화, "언락 없음") ② fmkorea 글 1건("부트로더 언락 없이 설치", 쓴 도구·방법은 밝히지 않음). <b>lapiSwitch + 잠긴 TB522FU를 방법과 함께 공개한 글은 아직 못 찾았어요.</b> XDA 스레드의 "잠긴 부트로더로 ROW 전환 + OTA가 될 것 같다"는 댓글은 도구에 대한 기대이지 본인 성공 보고가 아니에요.</td></tr>
+<tr><td><b>언락 후 성공 1건</b><br><small>(이 키트의 경로가 아님)</small></td><td>GitHub 이슈 #2(2026-11-02): 부트로더를 <b>먼저 언락</b>(XDA 가이드의 <code>fastboot oem unlock-go</code>까지) → "DeviceInfo 덤프" 시험 → 롤백 초기화로 플래싱 → <b>다시 잠금</b>. OTA 2회 정상. 키보드 백라이트 색 변경 불가. 국가 코드가 틀리면 Wi-Fi 문제가 생길 수 있다고 언급.</td></tr>
+<tr><td><b>실패 1건 (복구됨)</b></td><td>디시 마이너 갤러리 andtabcus #25160(2026-11-22): 공식 빌드(쓰기 꺼짐)로 <b>"DeviceInfo 덤프"만</b> 하다가 TWRP 대기 180초 초과 → 레노버 로고 ↔ CrashDump 반복. <b>AI 도움으로 데이터 손실 없이 복구</b>(전문가 수준의 명령이 필요했음): 백업의 misc 복원 → 실패 → Fastboot로 돌아가 로그에서 "UFS boot LUN 1 vs 활성 슬롯 B 불일치" 확인 → <code>set-bootable-part 2</code>(lapiSwitch 기능 아님)로 해결. 태블릿을 어떻게 PC에 연결 가능한 모드로 만들었는지는 안 나와 있고, 원인은 미확정이에요.</td></tr>
+<tr><td>lapiSwitch 자체</td><td>README에 TB522FU는 "실기기 미검증", 설정 파일에도 "쓰기가 검증될 때까지 덤프만". 개발자는 실기기 쓰기 테스트에 성공했다고 답했지만, 부트루프·소프트 브릭을 스스로 복구할 수 있어야 한다고 경고했어요.</td></tr></table>
+<p><b>되돌릴 수 있는 범위:</b> 9단계(펌웨어 설치)가 시작되면 "원본 복구"는 거절돼요. 중국판 시스템 이미지는 백업되지 않아서 앞으로(글로벌롬 다시 쓰기)만 가능해요. CrashDump(900E) 반복 상태에서는 lapiSwitch가 할 수 있는 일이 없고(9008만 열어요), TB522FU의 수동 9008 진입 방법은 문서가 없어요.</p>
+<p><b>제조사 지원:</b> Lenovo Software Fix/RSA는 "중국 본토 판매 태블릿은 지원하지 않음"으로 나온다는 사용자 보고가 있고, 중국 내수판은 보통 해외 보증이 없어요.</p>
+</div></details></div>
+
+<div class="sec"><details><summary>부트로더 언락 원칙</summary><div class="more">
+<p><b>기본 경로는 잠긴 부트로더예요.</b> 이 키트와 AI는 언락을 권하지도, 하지도 않아요.</p>
+<p>언락은 아래 경우에만 <b>검토 대상</b>이 돼요. 그때도 바로 하지 않고 멈춘 뒤, 기기 주인이 따로 조사해서 결정해요.</p>
+<ol><li>활성 슬롯이 <code>_b</code>이고, 허용 범위(261125C)를 넘지 않고는 <code>_a</code>로 돌아갈 방법이 없을 때</li>
+<li>실기기에서 다른 막힘이 확인됐을 때</li></ol>
+<p><b>다시 잠그는 것(리락)도 벽돌 위험 지점이에요.</b> 완전히 공식인 펌웨어 상태에서만 잠가요(이슈 #2도 ROW 설치 뒤에 다시 잠갔어요).</p>
+</div></details></div>
+
+<div class="sec"><details><summary>AI에게 맡기기</summary><div class="more">
+<p>PC에 Claude Code·Codex·Gemini CLI 같은 AI 코딩 도구가 있다면, <code>C:\Y900Kit</code> 폴더에서 열고 이렇게 말하세요.</p>
+<p><code>AI_GUIDE.md 읽고 Y900 글로벌롬 준비 진행해줘</code></p>
+<p>AI는 2~3단계(PC 준비·롬 준비)와 사전 점검까지만 해요. 태블릿에 쓰는 작업(lapiSwitch 버튼, adb/fastboot/EDL 명령, 부트로더, DeviceInfo 수정)은 지시서에서 금지해 뒀어요. 백업 검사(<span class="file">6_CHECK_BACKUP.bat</span>, 읽기 전용)는 AI도 돌릴 수 있어요. 부트로더 언락은 AI가 제안하지 않아요. 4단계부터는 사람이 진행하고, AI는 화면을 해석해 줘요.</p>
+</div></details></div>
+
+<div class="sec"><details><summary>키트의 안전장치</summary><div class="more">
+<table><tr><th>안전장치</th><th>막는 위험</th></tr>
+<tr><td>설정 파일 지문(SHA-256) 검사</td><td>엉뚱한 소스·잘못된 수정으로 빌드</td></tr>
+<tr><td>롬 파일 크기·SHA-256 확인 (추천 047 RAR)</td><td>덜 받은 파일·손상된 파일·바뀐 파일</td></tr>
+<tr><td>롬 검사 (필수 파일·모델·리전·압축 상태)</td><td>CN 롬·다른 모델 롬·덜 풀린 롬</td></tr>
+<tr><td>사전 점검 게이트 (13항목)</td><td>배터리 부족, 노트북 방전, Windows 강제 재부팅, 충돌 프로그램, 허용 범위 밖 롬, 드라이버 누락, 활성 슬롯이 <code>_a</code>가 아님</td></tr>
+<tr><td>백업 검사 <span class="file">6_CHECK_BACKUP.bat</span> (읽기 전용)</td><td>국가 코드 칸의 형식이나 위치(롬 GPT와 비교)가 달라 KR 단계에서 반복해서 멈추는 일, 백업 손상, 슬롯 불일치. 모르는 것이 있으면 "유지"를 권해요</td></tr>
+<tr><td>'시작' 직접 입력</td><td>안내를 안 읽고 진행</td></tr>
+<tr><td>작업 중 PC 잠들기 방지</td><td>절전으로 USB 끊김</td></tr>
+<tr><td>작업 후 백업 자동 복사</td><td>원본 백업·작업 기록 분실</td></tr>
+<tr><td>비상용 Google USB 드라이버 미리 준비</td><td>TWRP 단계 연결 실패</td></tr>
+<tr><td>비상 진단 (읽기 전용)</td><td>당황해서 잘못된 명령 실행</td></tr>
+<tr><td>lapiSwitch 자체 검사</td><td>Lenovo 서명이 아닌 롬, 버전 제한, 쓰기 후 전체 재읽기 검증, 이어하기·원본 복구</td></tr></table>
+<p>스크립트는 태블릿에 쓰는 명령을 하나도 쓰지 않아요. 사용하는 adb 명령은 <code>devices</code>, <code>getprop</code>, <code>dumpsys battery</code>, <code>kill-server</code>뿐이에요.</p>
+</div></details></div>
+
+<div class="sec"><details><summary>원리 · 왜 이 방법인가</summary><div class="more">
+<p>중국판 태블릿 깊은 곳의 <b>DeviceInfo</b>에 리전 값(PRC)이 있어요. 부트로더가 이 값과 롬의 리전(vendor_boot의 <code>build_region</code>)을 비교해서, 다르면 부팅을 거부해요. 그래서 ROW 롬을 그냥 쓰면 부트루프가 나요(XDA 분석과 lapiSwitch 코드가 같은 내용).</p>
+<p>lapiSwitch는 EDL 모드로 원본을 백업하고, 잠깐 TWRP를 띄워 DeviceInfo의 리전만 ROW로 바꾸고, 원래 구성을 되돌린 뒤 공식 ROW 롬을 써요. 롬 자체는 손대지 않아서 Lenovo 서명이 그대로이고, 부트로더도 잠긴 채로 둬요.</p>
+<p>XDA의 다른 방법(언락 후 ROW 롬의 DTB를 PRC로 고치고 vbmeta 재서명)은 언락이 필요하고 롬을 변조해서 이 매뉴얼에서는 쓰지 않아요.</p>
+</div></details></div>
+
+<div class="sec"><details><summary>스크립트 없이 직접 하기</summary><div class="more">
+<ol><li><a href="https://www.7-zip.org/download.html">7-Zip</a>, <a href="https://aka.ms/vs/17/release/vs_BuildTools.exe">VS Build Tools 2022</a>("C++를 사용한 데스크톱 개발" + Windows SDK), <a href="https://win.rustup.rs/x86_64">Rust</a> 설치</li>
+<li><a href="https://codeload.github.com/corrupt3904/lapiSwitch/zip/d836a89c1c4262d71b6788f61df6299ce24832fc">lapiSwitch 소스(d836a89)</a> 풀기 → <code>devices\TB522FU\device.toml</code>의 <code>deviceinfo_write = false</code>를 <code>true</code>로 (다른 줄은 그대로)</li>
+<li>그 폴더에서 PowerShell: <code>cargo build --release --locked -p lapiswitch-gui</code> → <code>target\release\lapiSwitch.exe</code></li>
+<li>글로벌롬 RAR을 7-Zip으로 테스트 → 풀기 → <code>image</code> 폴더 확인</li>
+<li>4단계부터는 위와 같아요. (사전 점검·잠들기 방지·백업 복사는 직접 챙겨야 해요)</li></ol>
+</div></details></div>
+
+<div class="sec"><details><summary>출처와 신뢰도</summary><div class="more">
+<table><tr><th>자료</th><th>쓴 곳</th><th>신뢰도</th></tr>
+<tr><td><a href="https://github.com/corrupt3904/lapiSwitch/tree/d836a89c1c4262d71b6788f61df6299ce24832fc">lapiSwitch 소스 d836a89</a></td><td>단계·제한·검사·수정할 줄</td><td><span class="pill p-ok">높음</span> 코드 직접 확인</td></tr>
+<tr><td><a href="https://github.com/corrupt3904/lapiSwitch/issues/1">이슈 #1 개발자 답변</a></td><td>TB522FU 쓰기 실기기 성공, 직접 빌드 방법</td><td><span class="pill p-ok">높음</span></td></tr>
+<tr><td><a href="https://github.com/corrupt3904/lapiSwitch/issues/2">이슈 #2 성공 보고</a></td><td><b>언락 후</b> 전환 성공·다시 잠금·OTA·키보드</td><td><span class="pill p-warn">중간</span> 1명</td></tr>
+<tr><td>lapiSwitch README.ko.md · device.toml 주석</td><td>TB522FU "실기기 미검증", "쓰기 검증 전까지 덤프만"</td><td><span class="pill p-ok">높음</span> 코드 직접 확인</td></tr>
+<tr><td>한국 성공 가이드 (2026-11-08 성공 주장, 원문 미확인)</td><td>047 빌드·KR·롤백 값·"언락 없음"</td><td><span class="pill p-warn">중간</span> 1대 · 원문 재확인 못 함</td></tr>
+<tr><td>fmkorea 글 (best/10509493775)</td><td>"부트로더 언락 없이 설치" 주장</td><td><span class="pill p-warn">낮음</span> 도구·방법 미공개</td></tr>
+<tr><td>디시 andtabcus #25160 "y900 글롬 작업 조심하셈"</td><td>공식 빌드로 덤프만 하다 TWRP 3분 초과 → 로고·CrashDump 반복 → AI 도움으로 데이터 손실 없이 복구(전문가 수준의 명령이 필요했음)</td><td><span class="pill p-warn">중간</span> 원인 미확정</td></tr>
+<tr><td><a href="https://github.com/lenovo/gplcc/issues/16">Lenovo gplcc 이슈 #16</a></td><td>중국판·글로벌 빌드 번호</td><td><span class="pill p-warn">중간</span> 사용자 덤프</td></tr>
+<tr><td>Lenovo 공식 HT102605</td><td>Software Fix 중국 본토 태블릿 미지원</td><td><span class="pill p-ok">높음</span></td></tr>
+<tr><td>Reddit 기기 보유자 댓글</td><td>넷플릭스 L3 원인 추정</td><td><span class="pill p-warn">중간</span></td></tr>
+<tr><td>XDA TB522FU 스레드</td><td>롬 링크(7번), 리전 검사 원리, #24 도구에 대한 기대(본인 성공 보고 아님)</td><td><span class="pill p-warn">중간</span></td></tr>
+<tr><td>구글 드라이브 롬</td><td>설치 파일</td><td><span class="pill p-red">제3자</span> 앱 서명 검사로 보완</td></tr></table>
+<p><b>쓰지 않은 자료:</b> 디시 1459555(레노버 프로GT 국가코드·L1 글, 루팅 필요), XDA Widevine keybox 스레드(원플러스 계열·되돌릴 수 없음), Legion Y70 가이드(모토로라 폰 방식).</p>
+</div></details></div>
+
+<div class="sec"><details><summary>용어</summary><div class="more">
+<table><tr><td><b>ROW / PRC(CN)</b></td><td>글로벌판 / 중국 내수판. 빌드 끝 글자 W / C</td></tr>
+<tr><td><b>DeviceInfo</b></td><td>태블릿 깊은 곳의 기기 정보. 리전 값이 여기 있어요</td></tr>
+<tr><td><b>EDL (9008)</b></td><td>퀄컴 비상 작업 모드. 화면이 꺼진 것처럼 보여요</td></tr>
+<tr><td><b>TWRP</b></td><td>작업용 임시 복구 화면. 끝나면 원래대로 돌아가요</td></tr>
+<tr><td><b>롤백 인덱스</b></td><td>"이보다 옛날 롬은 못 깐다"는 기록. 초기화하면 풀려요</td></tr>
+<tr><td><b>부트로더 언락</b></td><td>시스템 검사를 끄는 것. 이 방법의 기본 경로에선 안 해요</td></tr>
+<tr><td><b>활성 슬롯 (_a / _b)</b></td><td>태블릿에는 시스템이 두 벌(a·b) 있고, 지금 쓰는 쪽이 활성 슬롯이에요. 이 키트는 <code>_a</code>일 때만 진행해요</td></tr>
+<tr><td><b>oemowninfo</b></td><td>국가 코드(예: CNXX)가 든 작은 영역. KR을 고르면 lapiSwitch가 여기를 바꿔요</td></tr>
+<tr><td><b>Widevine L1/L3</b></td><td>넷플릭스 고화질/저화질 보안 등급</td></tr>
+<tr><td><b>SHA-256</b></td><td>파일 지문. 한 글자만 달라도 값이 달라져요</td></tr></table>
+</div></details></div>
+
+<div class="sec"><details><summary>변경 이력</summary><div class="more">
+<p><b>v5 (2026-12-16)</b> 도착 직전 재조사 반영. lapiSwitch를 새 커밋 <code>d836a89</code>(2026-12-14)로 바꿈. ① 플래싱 중에 lapiSwitch가 3초마다 USB 장치 목록을 읽던 동작이 멈춤(개발자 설명: 일부 PC에서 이것 때문에 EDL 전송이 끊겼음) ② 9단계 진행률이 일찍 99%로 보이던 표시 문제 수정 ③ 허용되는 중국판 빌드 상한이 261026에서 <b>261125</b>로 올라감(2.5.10.076·2.5.10.107) ④ 태블릿에 쓰는 핵심 코드는 그대로라 슬롯 점검·국가 "유지"·백업 검사 기준은 바뀌지 않음 ⑤ 설치 중 다른 USB 장치를 꽂거나 빼지 말라는 주의 추가 ⑥ 키트에 든 소스 ZIP을 새 커밋으로 교체 ⑦ 리허설·원본 복구에서 EDL 로더는 <code>xbl_s_devprg_ns.melf</code>만 고르도록 안내 ⑧ 사전 점검이 안드로이드 에뮬레이터도 충돌 프로그램으로 막음 ⑨ 261026보다 새 중국판 빌드는 "lapiSwitch가 허용하지만 전환 보고 없음"으로 표시 ⑩ 작업 중 기기 칸의 "작업 중…" 표시와 9단계 진행률 표시 설명. 참고: 다른 도구 LTBox는 이 기종을 지원하지 않아요. 새 GUI 부분은 아직 실기기에서 검증되지 않았어요.</p>
+<p><b>v4 (2026-12-04)</b> 위험 조사 반영. 기본 경로는 잠긴 부트로더로 확정. ① 위험과 보고 사례를 솔직하게 정리(잠긴 채 성공 주장 2건·언락 후 성공 1건·실패 1건과 그 복구) ② 사전 점검에 활성 슬롯 <code>_a</code> 게이트 추가 ③ 국가 코드 기본 "유지", KR은 리허설 + <span class="file">6_CHECK_BACKUP.bat</span>(새 읽기 전용 백업 검사)가 허락할 때만 ④ "DeviceInfo 덤프"도 태블릿에 쓴다는 설명과 리허설 안내 ⑤ 비상 카드: TWRP 시간 초과는 일단 정지, CrashDump 반복 시 행동 ⑥ 부트로더 언락 원칙 ⑦ 형제 기종 EDL 진입 설명 정정 ⑧ 준비 상태 표에 백업 유무(참고) ⑨ 검토 반영: 백업 검사가 국가 칸 위치도 롬과 비교하고 문제가 하나라도 있으면 KR을 권하지 않음, 한국 기록은 "성공 주장(원문 미확인)"으로 통일, 이 롬은 설치 때 국가 칸을 쓰지 않음을 확인.</p>
+<p><b>v3 (2026-12-04)</b> Windows 11 PC에서 키트를 실제로 돌려 보고 고친 버전. ① .bat이 스크립트 종료 코드를 그대로 돌려줌 ② 7-Zip을 새 공식 주소(GitHub ip7z)에서 받고, 24.09 미만이면 업데이트 ③ Qualcomm 드라이버: 설치 프로그램을 <code>--install</code>로 실행, 실패하면 서명 확인 후 pnputil로 예비 설치, 확인 기준을 lapiSwitch와 같게(<code>qcwdfser.inf</code>), 막다른 안내 문구 교체 ④ 롬 다운로드 완료를 정확한 크기로 판단(이어받기 보존), 추천 RAR의 SHA-256 확인, 실측 값 기록 ⑤ 실패 시 curl·7-Zip·cargo 종료 코드 표시 ⑥ 준비 상태의 여유 공간 기준(롬 준비 후 10GB) ⑦ 진단 기록에 시각·장치 없음 표시 ⑧ 클립보드 복사 실패해도 멈추지 않음 ⑨ 롬 빌드 지문을 여러 개 중 알맞은 것으로 읽음 ⑩ 실행·검사 스크립트가 사전 점검과 같은 롬 폴더를 씀 ⑪ 사전 점검에서 <code>adb start-server</code> 제거 ⑫ 배터리 안내 70%로 통일 ⑬ 검토 반영: 중국판 지문이 하나라도 있으면 롬 검사에서 멈춤, 손상된 .part는 더 받지 않음, 7-Zip 설치 파일 서명 이상 시 멈춤, 준비 상태에서 Qualcomm 드라이버를 필수로 표시, 비상 진단 안내 보강.</p>
+<p><b>v2 (2026-12-04)</b> 따라하기 8단계 + 상세보기로 재구성. 자동화 키트(.bat), 사전 점검 게이트, 비상 진단, 작업 중 잠들기 방지, 백업 자동 복사, AI 지시서 추가. 글로벌롬 배포처(구글 드라이브 047) 확정. 빌드 번호 읽는 법 수정(<code>_ST_</code> 뒤 날짜). 디시 1459555 설명 정정(무한 부팅 복구 가이드가 아님). Software Fix 중국판 미지원, 넷플릭스 L3, ROW 18.5.11.055 추가.</p>
+<p><b>v1 (2026-12-03)</b> 첫 버전.</p>
+<p class="muted">이 문서는 Lenovo나 lapiSwitch 개발자의 공식 문서가 아니에요. 키트 스크립트의 PC 쪽 동작은 Windows 11에서 확인했지만, 실기기(태블릿) 작업은 아직 검증되지 않았어요(HANDOFF.md 참고).</p>
+</div></details></div>
+</main>
+<footer>Y900 13 (TB522FU) 글로벌롬 펌업 키트 v5 · 2026-12-16 · 외부 폰트·추적 없는 단일 HTML</footer>
+<script>
+(function(){
+  var KEY='y900kit_v5_steps';
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var boxes=document.querySelectorAll('input[data-step]');
+  function update(){
+    var n=0;boxes.forEach(function(b){var s=b.closest('.step');if(b.checked){n++;s.classList.add('done')}else{s.classList.remove('done')}});
+    document.getElementById('fill').style.width=(n/boxes.length*100)+'%';
+    document.getElementById('prog').textContent=n+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){b.checked=!!saved[b.dataset.step];b.addEventListener('change',function(){saved[b.dataset.step]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}update()})});
+  update();
+  var open=false;document.getElementById('toggleAll').addEventListener('click',function(){open=!open;document.querySelectorAll('details').forEach(function(d){d.open=open});this.textContent=open?'상세 모두 접기':'상세 모두 펼치기'});
+})();
+</script>
+</body></html>
