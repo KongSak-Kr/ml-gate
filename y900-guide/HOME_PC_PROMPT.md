@@ -60,6 +60,8 @@ Y900 13 (TB522FU) 글로벌롬 키트 v6로 이 PC를 준비해 줘. 모든 안�
 | Android 보안 업데이트 | 2026-08-05 (화면 표시값 · vendor 패치는 preflight가 따로 읽음) |
 | 커널 | 6.6.102-android15-8 · 2025-10-29 빌드 |
 | Wi-Fi | 사진 기준 꺼진 상태 |
+| 개발자 옵션 "Automatic system updates" | 메뉴 없음 (사용자 확인). 대신 시스템 업데이트 메뉴 설정 + Wi-Fi 최소화 + preflight 설치 대기 업데이트 검사 |
+| 내수롬 Strong | ✗ (이 기기·이 빌드에서 확인). 전환 뒤 Strong ✗는 원래부터였음 |
 
 **진행 상황 (START_HERE 단계)**
 
@@ -68,7 +70,8 @@ Y900 13 (TB522FU) 글로벌롬 키트 v6로 이 PC를 준비해 줘. 모든 안�
 | 4. 빌드 번호 사진 | 완료 |
 | 4·5. 자동 업데이트 끄기 (시스템 업데이트 메뉴 + 개발자 옵션 "Automatic system updates") | 진행 중 |
 | 5. USB 디버깅 | 진행 중 |
-| 6. 무결성 기준값 (임시 구글 계정 · Play Integrity API Checker · DRM Info 사진) | 아직 |
+| 6. 무결성 기준값 (임시 구글 계정 · Play Integrity API Checker) | 완료 2026-12-17: **Basic ✓ · Device ✓ · Strong ✗** (내수롬 2.0.15.026, 사진 보관) → 통과. 4_RUN 질문에 사람이 `통과`로 답할 근거 |
+| 6. DRM Info 사진 · Wi-Fi 끄기 · 구글 계정 삭제 | 진행 중 |
 | 7. 사전 점검 · 4_RUN_LAPISWITCH | 아직 (작업용 PC 준비 후) |
 
 **기기 주인이 정한 것**
