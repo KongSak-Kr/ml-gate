@@ -1,0 +1,119 @@
+--- a/crates/lapiswitch-gui/src/app.rs
++++ b/crates/lapiswitch-gui/src/app.rs
+@@ -249,6 +249,8 @@
+     /// The country picker opened by Continue on the firmware page: Select
+     /// moves on to the final check, Cancel stays.
+     choosing_from_next: bool,
++    /// Y900 kit: the firmware came from the command line (see `prefill`).
++    prefilled: bool,
+     /// Windows is in dark mode; used when the theme follows the system.
+     system_dark: bool,
+     logs: VecDeque<String>,
+@@ -346,6 +348,7 @@
+             editor: None,
+             parsed: None,
+             choosing_from_next: false,
++            prefilled: false,
+             system_dark: false,
+             logs: VecDeque::new(),
+             log_path: None,
+@@ -389,6 +392,7 @@
+             app.refresh_pending();
+             worker::drivers(app.tx.clone());
+             app.driver_checking = true;
++            app.prefill(std::env::args());
+         }
+         let theme = if app.demo {
+             Task::none()
+@@ -396,6 +400,33 @@
+             iced::system::theme().map(Message::SystemTheme)
+         };
+         (app, theme)
++    }
++    /// Y900 kit: `--firmware=DIR --country=KR` (or `keep`) runs the normal
++    /// firmware check and, once it passes, opens the final check with both
++    /// already chosen. It never starts a run: the agreement stays unchecked
++    /// and Start keeps every condition. An unfinished run is left alone.
++    fn prefill(&mut self, args: impl Iterator<Item = String>) {
++        let (mut folder, mut country) = (None, None);
++        for arg in args {
++            if let Some(path) = arg.strip_prefix("--firmware=") {
++                folder = Some(PathBuf::from(path));
++            } else if let Some(code) = arg.strip_prefix("--country=") {
++                country = match code {
++                    "keep" => Some("—".to_owned()),
++                    _ => crate::countries::find(code).map(|c| c.code.to_owned()),
++                };
++            }
++        }
++        let (Some(folder), Some(country)) = (folder, country) else {
++            return;
++        };
++        if self.pending.is_some() || self.startup_error.is_some() {
++            return;
++        }
++        self.page = Page::Firmware;
++        self.country = Some(country);
++        self.prefilled = true;
++        let _ = self.picked(Picker::Firmware, Some(folder));
+     }
+     /// The effective dark mode: Settings, or Windows when it follows the system.
+     fn dark(&self) -> bool {
+@@ -1384,8 +1415,12 @@
+             }
+             Event::Validated(result) => {
+                 self.activity = None;
++                let prefilled = std::mem::take(&mut self.prefilled);
+                 match result {
+                     Ok(report) => {
++                        if prefilled && self.page == Page::Firmware {
++                            self.page = Page::Confirm;
++                        }
+                         // The package's vendor_boot DTB decides the target.
+                         self.region = Some(report.region);
+                         self.report = Some(report);
+@@ -2947,6 +2982,44 @@
+         assert_eq!(app.page, Page::Progress);
+         assert_eq!(app.region, Some(Region::Row));
+         assert!(app.options().is_some());
++    }
++    #[test]
++    fn prefill_opens_the_final_check_without_agreeing_or_starting() {
++        let args = |list: &[&str]| list.iter().map(|s| s.to_string()).collect::<Vec<_>>();
++        // Both choices are needed, and only a known country counts.
++        for bad in [
++            &["--firmware=X:/none"][..],
++            &["--country=KR"],
++            &["--firmware=X:/none", "--country=ZZ"],
++            &[],
++        ] {
++            let mut app = App::base(true);
++            app.prefill(args(bad).into_iter());
++            assert_eq!(app.page, Page::Dashboard);
++            assert!(app.activity.is_none() && app.country.is_none());
++        }
++        for (code, kept) in [("KR", Some("KR")), ("keep", None)] {
++            let mut app = App::base(true);
++            let country = format!("--country={code}");
++            app.prefill(args(&["x", "--firmware=X:/none", &country]).into_iter());
++            assert_eq!(app.page, Page::Firmware);
++            app.event(Event::Validated(Ok(demo_report(Region::Row))));
++            assert_eq!(app.page, Page::Confirm);
++            assert_eq!(app.options().unwrap().country.as_deref(), kept);
++            assert_eq!(
++                app.rollback_mode,
++                lapiswitch_core::deviceinfo::RollbackMode::Reset
++            );
++            assert!(!app.agreed && !app.can_start() && app.activity.is_none());
++        }
++        // A failed check stays on the firmware page, and a later manual
++        // check does not jump ahead.
++        let mut app = App::base(true);
++        app.prefill(args(&["--firmware=X:/none", "--country=KR"]).into_iter());
++        app.event(Event::Validated(Err("bad".into())));
++        assert_eq!(app.page, Page::Firmware);
++        app.event(Event::Validated(Ok(demo_report(Region::Row))));
++        assert_eq!(app.page, Page::Firmware);
+     }
+     #[test]
+     fn continue_chooses_the_country_then_shows_the_final_check() {

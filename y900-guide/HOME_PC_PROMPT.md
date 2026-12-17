@@ -1,6 +1,6 @@
-# 작업용 PC(집) 세팅 프롬프트 · Y900 13 글로벌롬 키트 v6
+# 작업용 PC(집) 세팅 프롬프트 · Y900 13 글로벌롬 키트 v7
 
-이 파일은 키트 밖의 안내문입니다. 키트 내용은 바꾸지 않으므로 키트 버전은 v6 그대로입니다.
+이 파일은 키트 밖의 안내문입니다. 최신 키트는 v7입니다(v6으로 전환에 성공한 결과를 문서에 반영). **AI 없이 쓰려면 이 문서 대신 `Y900_GlobalROM_Kit_v7.zip`(포터블판)을 풀고 `START.bat`을 실행하세요.**
 lapiSwitch를 실제로 실행할 PC에서, 아래 순서대로 하세요.
 
 ## 0. 사람이 먼저 할 일 (5분)
@@ -15,12 +15,12 @@ lapiSwitch를 실제로 실행할 PC에서, 아래 순서대로 하세요.
 ## 1. 붙여넣을 프롬프트
 
 ```text
-Y900 13 (TB522FU) 글로벌롬 키트 v6로 이 PC를 준비해 줘. 모든 안내와 보고는 한국어로, 초보자가 알아듣게 짧게 해 줘.
+Y900 13 (TB522FU) 글로벌롬 키트 v7로 이 PC를 준비해 줘. 모든 안내와 보고는 한국어로, 초보자가 알아듣게 짧게 해 줘.
 
 [받기]
 1. 공개 저장소를 받는다: git clone -b ccr-e8eb0a40-hungku https://github.com/KongSak-Kr/ml-gate.git
    git이 없으면 https://github.com/KongSak-Kr/ml-gate/archive/refs/heads/ccr-e8eb0a40-hungku.zip 을 받아 푼다.
-2. ml-gate\y900-guide\Y900_GlobalROM_Kit_v6 폴더의 내용 전체를 C:\Y900Kit 에 복사한다(짧은 경로가 필요함 · C:\Y900Kit\START_HERE.html 이 바로 보이게). C:\Y900Kit가 이미 있으면 덮어쓰지 말고 먼저 나에게 물어본다.
+2. ml-gate\y900-guide\Y900_GlobalROM_Kit_v7 폴더의 내용 전체를 C:\Y900Kit 에 복사한다(짧은 경로가 필요함 · C:\Y900Kit\START_HERE.html 이 바로 보이게). C:\Y900Kit가 이미 있으면 덮어쓰지 말고 먼저 나에게 물어본다.
 3. C:\Y900Kit 의 AI_GUIDE.md 와 HANDOFF.md 를 끝까지 읽고 그 규칙을 따른다. ml-gate\y900-guide\HOME_PC_PROMPT.md 의 "2. 지금까지의 상태"와 ml-gate\y900-guide\research\2026-12-17_tablet_baseline.md(태블릿 실물 기준값 전체)도 읽는다.
 
 [PC 준비 · 태블릿에 쓰지 않는 작업만]
@@ -95,7 +95,7 @@ Y900 13 (TB522FU) 글로벌롬 키트 v6로 이 PC를 준비해 줘. 모든 안�
 **기기 주인이 정한 것** (전환 전 기준)
 
 - 부트로더는 잠근 채로 진행한다. 언락은 정말 필요할 때만, 기기 주인이 따로 조사한 뒤 정한다.
-- lapiSwitch 국가는 "유지"가 기본이다.
+- lapiSwitch 국가는 "유지"가 기본이다. → 전환할 때 KR로 정함(키트 v7부터는 KR과 "변경 안 함" 중에서 고름).
 - 무결성 확인을 못 했을 때만 `기준값 없이 진행`을 정확히 입력해서 진행할 수 있다.
 - Basic ✓ · Device ✗면 멈추고, 커뮤니티에서 정상 기기 결과를 확인한 뒤 판매자에게 문의한다.
 - 무결성 확인에는 임시 구글 계정을 쓰고, 전환 전에 계정을 지운다.
