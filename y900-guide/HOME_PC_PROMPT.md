@@ -21,7 +21,7 @@ Y900 13 (TB522FU) 글로벌롬 키트 v6로 이 PC를 준비해 줘. 모든 안�
 1. 공개 저장소를 받는다: git clone -b ccr-e8eb0a40-hungku https://github.com/KongSak-Kr/ml-gate.git
    git이 없으면 https://github.com/KongSak-Kr/ml-gate/archive/refs/heads/ccr-e8eb0a40-hungku.zip 을 받아 푼다.
 2. ml-gate\y900-guide\Y900_GlobalROM_Kit_v6 폴더의 내용 전체를 C:\Y900Kit 에 복사한다(짧은 경로가 필요함 · C:\Y900Kit\START_HERE.html 이 바로 보이게). C:\Y900Kit가 이미 있으면 덮어쓰지 말고 먼저 나에게 물어본다.
-3. C:\Y900Kit 의 AI_GUIDE.md 와 HANDOFF.md 를 끝까지 읽고 그 규칙을 따른다. ml-gate\y900-guide\HOME_PC_PROMPT.md 의 "2. 지금까지의 상태"도 읽는다.
+3. C:\Y900Kit 의 AI_GUIDE.md 와 HANDOFF.md 를 끝까지 읽고 그 규칙을 따른다. ml-gate\y900-guide\HOME_PC_PROMPT.md 의 "2. 지금까지의 상태"와 ml-gate\y900-guide\research\2026-12-17_tablet_baseline.md(태블릿 실물 기준값 전체)도 읽는다.
 
 [PC 준비 · 태블릿에 쓰지 않는 작업만]
 4. C:\Y900Kit 에서 차례로 실행한다. 종료 코드 0 성공, 2 안내 후 중단(메시지대로 해결), 1 예상 못 한 오류(logs\ 확인).
@@ -49,6 +49,8 @@ Y900 13 (TB522FU) 글로벌롬 키트 v6로 이 PC를 준비해 줘. 모든 안�
 새 세션은 이전 대화의 기억이 없습니다. AI는 이 절을 읽고 이어서 진행합니다.
 
 **태블릿 실물 (2026-12-17 사용자 사진으로 확인)**
+
+사진 5장의 모든 수치는 `research/2026-12-17_tablet_baseline.md`에 있다. 아래는 요약.
 
 | 항목 | 값 |
 |---|---|
