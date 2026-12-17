@@ -55,7 +55,7 @@ Y900 13 (TB522FU) 글로벌롬 키트 v6로 이 PC를 준비해 줘. 모든 안�
 | 모델 | TB522FU · LenovoTab LEGION Y900 13 · 512GB · RAM 16GB |
 | 빌드 번호 | `TB522FU_CN_OPEN_USER_Q00012.0_A16_ZUXOS_2.0.15.026_ST_260825` |
 | 판단 | 빌드 날짜 260825 ≤ 상한 261125 → 통과 (키트 표의 "ZUXOS 2.0.15.026 (260825)"와 같음) |
-| 사전 점검이 볼 내부 값(예상) | `10.026.260825C` 형태 · 실제 값은 preflight 기록으로 확인 |
+| 빌드 지문 (DRM Info 화면) | `Lenovo/TB522FU_PRC/TB522FU:16/BQ2A.250831.001/15.026.260825C:user/release-keys` → 사전 점검이 읽을 값 `15.026.260825C` (common.ps1 `Read-BuildDate` 정규식과 맞음, 날짜 260825 ≤ 261125) |
 | Android | 16 |
 | Android 보안 업데이트 | 2026-08-05 (화면 표시값 · vendor 패치는 preflight가 따로 읽음) |
 | 커널 | 6.6.102-android15-8 · 2025-10-29 빌드 |
@@ -71,7 +71,8 @@ Y900 13 (TB522FU) 글로벌롬 키트 v6로 이 PC를 준비해 줘. 모든 안�
 | 4·5. 자동 업데이트 끄기 (시스템 업데이트 메뉴 + 개발자 옵션 "Automatic system updates") | 진행 중 |
 | 5. USB 디버깅 | 진행 중 |
 | 6. 무결성 기준값 (임시 구글 계정 · Play Integrity API Checker) | 완료 2026-12-17: **Basic ✓ · Device ✓ · Strong ✗** (내수롬 2.0.15.026, 사진 보관) → 통과. 4_RUN 질문에 사람이 `통과`로 답할 근거 |
-| 6. DRM Info 사진 · Wi-Fi 끄기 · 구글 계정 삭제 | 진행 중 |
+| 6. DRM Info 사진 | 완료 2026-12-17: Widevine **L1** · System ID **40417** · 버전 19.0.1@AV1A.251022.001 · HDCP 2.3 · OEMCrypto 19 · Play Integrity "Meets Integrity (Passed)". 전환 뒤(9단계) 이 값과 비교 |
+| 6. Wi-Fi 끄기 · 구글 계정 삭제 | 진행 중 |
 | 7. 사전 점검 · 4_RUN_LAPISWITCH | 아직 (작업용 PC 준비 후) |
 
 **기기 주인이 정한 것**
